@@ -4,8 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="이동부터 케어까지, 반려동물 외출의 모든 것. DangGO 펫택시.">
+    <meta name="description" content="병원부터 주말 여행까지 반려동물과 편하게 이동하세요. 반려동물 전용 택시 DangGO.">
     <title>DangGO 펫택시 | 댕댕이 데리고 댕고!</title>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/images/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+    <meta name="theme-color" content="#F5F278">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/common.css">
     <link rel="stylesheet" href="assets/css/style.css">
@@ -23,10 +27,9 @@
                     onerror="this.onerror=null; this.src='assets/images/danggo-logo.svg';">
             </a>
             <nav class="landing-header__nav" aria-label="주요 메뉴">
-                <a href="#moments">활용 방법</a>
-                <a href="#journey">지도</a>
+                <a href="#journey">이동 범위</a>
                 <a href="#usage">이용 방법</a>
-                <a href="#driver">안전</a>
+                <a href="#driver">안심 관리</a>
                 <a href="#review">후기</a>
             </nav>
             <a href="#cta" class="landing-header__cta">앱 다운로드</a>
@@ -47,17 +50,17 @@
                 </p>
                 <div class="kv__btns">
                     <a href="#" class="btn-store btn-store--google">
-                        <img src="assets/images/icon/googleplay.png" alt="">
+                        <img src="assets/images/icon/googleplay.webp" alt="">
                         Google Play
                     </a>
                     <a href="#" class="btn-store btn-store--apple">
-                        <img src="assets/images/icon/appstore.png" alt="">
+                        <img src="assets/images/icon/appstore.webp" alt="">
                         App Store
                     </a>
                 </div>
             </div>
             <div class="kv__taxi-wrap">
-                <img class="kv__taxi" src="assets/images/taxi.png" alt="댕고 택시">
+                <img class="kv__taxi" src="assets/images/taxi.webp" alt="댕고 택시">
                 <span class="kv__beam kv__beam--1"></span>
                 <span class="kv__beam kv__beam--2"></span>
                 <span class="pill-badge kv-badge pill-badge--pink   floating-badge floating-1"><span class="emoji">🚨</span> 24시간 긴급출동</span>
@@ -71,63 +74,70 @@
         </div>
     </section>
 
-    <!-- STORY -->
-    <section class="landing-story" id="story">
-        <div class="container">
-            <p class="landing-story__line landing-story__line--muted">택시는 불러도,</p>
-            <p class="landing-story__line">반려동물과 함께 타기는 <span class="landing-hl landing-hl--pink">막막</span>했죠.</p>
-            <p class="landing-story__divider">·</p>
-            <p class="landing-story__line">댕고는 <span class="landing-hl landing-hl--yellow">반려동물 이동</span>만을 위해 만들었어요.</p>
-            <div class="landing-story__card">
-                <b>24시간 긴급출동</b> · <b>30초 예약</b> · <b>전문 드라이버</b> · <b>실시간 위치</b> · <b>이동 리포트</b><br>
-                이동의 모든 순간을 앱 하나로.
-            </div>
-        </div>
-    </section>
 
-    <!-- USE WAYS — 8 categories -->
-    <section class="needed-moments section" id="moments">
+    <!-- STORY — 문제 제기 + 고민 말풍선 + 댕고 -->
+    <section class="features section" id="usecases">
         <div class="container">
-            <p class="section-label text-center">활용 방법</p>
-            <h2 class="section-title text-center">댕고가 필요한 순간들</h2>
+            <p class="section-label text-center">댕고를 만든 이유</p>
+            <h2 class="section-title text-center">
+                택시는 많은데<br>
+                반려동물과 타기는 <span class="landing-hl landing-hl--pink">늘 어려웠어요</span>
+            </h2>
             <p class="section-sub text-center">
-                장거리건 일상 편의, 목적별 여정까지<br>
-                언제 어디든 든든하게 함께해요
+                그래서 반려동물만 태우는 택시 댕고를 만들었어요<br>
+                이런 고민이 있었다면 이제 댕고를 부르세요
             </p>
 
-            <div class="moments-categories">
-                <div class="moments-category">
-                    <div class="moments-category__icon moments-category__icon--hospital emoji emoji--block">🏥</div>
-                    <span class="moments-category__label">병원 이용</span>
+            <div class="usecase-stack">
+                <div class="usecase-stack__row usecase-stack__row--1">
+                    <div class="usecase-card usecase-card--lg usecase-card--dark usecase-card--tail-center">
+                        <div class="usecase-card__body">
+                            <span class="usecase-card__tag">주말 여행</span>
+                            <strong class="usecase-card__title">이번 주말 아이랑 <mark class="hl">바다</mark> 보러 갈 수 있을까?</strong>
+                            <p class="usecase-card__desc">펜션이나 여행지처럼 먼 곳도 예약할 수 있어요</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="moments-category">
-                    <div class="moments-category__icon moments-category__icon--salon emoji emoji--block">✂️</div>
-                    <span class="moments-category__label">미용실 이용</span>
+
+                <div class="usecase-stack__row usecase-stack__row--2">
+                    <div class="usecase-card usecase-card--md usecase-card--white usecase-card--tail-right">
+                        <div class="usecase-card__body">
+                            <span class="usecase-card__tag">정기 미용</span>
+                            <strong class="usecase-card__title">매주 <mark class="hl">미용실</mark> 예약을 매번 해야 하나?</strong>
+                            <p class="usecase-card__desc">정기 예약 한 번이면 매주 자동으로 잡혀요</p>
+                        </div>
+                    </div>
+                    <div class="usecase-card usecase-card--md usecase-card--dark usecase-card--tail-left">
+                        <div class="usecase-card__body">
+                            <span class="usecase-card__tag">병원 진료</span>
+                            <strong class="usecase-card__title">오늘 <mark class="hl">진료</mark>인데 데리러 갈 수가 없어요</strong>
+                            <p class="usecase-card__desc">가족 계정으로 다른 가족이 대신 보낼 수 있어요</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="moments-category">
-                    <div class="moments-category__icon moments-category__icon--cafe emoji emoji--block">☕</div>
-                    <span class="moments-category__label">카페 이용</span>
+
+                <div class="usecase-stack__row usecase-stack__row--3">
+                    <div class="usecase-card usecase-card--sm usecase-card--white usecase-card--tail-right">
+                        <div class="usecase-card__body">
+                            <span class="usecase-card__tag">펫호텔</span>
+                            <strong class="usecase-card__title"><mark class="hl">출장</mark> 가는 날 호텔링 이동은 어떡하죠?</strong>
+                            <p class="usecase-card__desc">체크인부터 체크아웃까지 댕고가 데려다줘요</p>
+                        </div>
+                    </div>
+                    <div class="usecase-card usecase-card--sm usecase-card--dark usecase-card--tail-left">
+                        <div class="usecase-card__body">
+                            <span class="usecase-card__tag">긴급 상황</span>
+                            <strong class="usecase-card__title"><mark class="hl">새벽</mark>에 아이가 갑자기 아프다면?</strong>
+                            <p class="usecase-card__desc">24시간 언제든 바로 부를 수 있어요</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="moments-category">
-                    <div class="moments-category__icon moments-category__icon--park emoji emoji--block">🌳</div>
-                    <span class="moments-category__label">산책 / 공원</span>
-                </div>
-                <div class="moments-category">
-                    <div class="moments-category__icon moments-category__icon--shopping emoji emoji--block">🛍️</div>
-                    <span class="moments-category__label">쇼핑 / 근교</span>
-                </div>
-                <div class="moments-category">
-                    <div class="moments-category__icon moments-category__icon--beach emoji emoji--block">🏖️</div>
-                    <span class="moments-category__label">펜션 / 여행</span>
-                </div>
-                <div class="moments-category">
-                    <div class="moments-category__icon moments-category__icon--airport emoji emoji--block">✈️</div>
-                    <span class="moments-category__label">공항 이용</span>
-                </div>
-                <div class="moments-category">
-                    <div class="moments-category__icon moments-category__icon--kindergarten emoji emoji--block">🐾</div>
-                    <span class="moments-category__label">펫킨 유치원</span>
-                </div>
+            </div>
+
+            <div class="usecase-stack__taxi">
+                <img src="assets/images/taxi.webp" alt="댕고 택시">
+                <span class="usecase-stack__beam usecase-stack__beam--1"></span>
+                <span class="usecase-stack__beam usecase-stack__beam--2"></span>
             </div>
         </div>
     </section>
@@ -139,34 +149,37 @@
             <h2 class="section-title text-center">반려가족의 지도를 넓혀보세요</h2>
             <p class="section-sub text-center">댕고와 함께라면 더 많은 곳을 경험할 수 있어요</p>
 
-            <div class="journey-map__visual" aria-hidden="true">
-                <svg class="journey-map__svg" viewBox="0 0 900 420" preserveAspectRatio="xMidYMid meet">
-                    <path class="journey-map__route" d="M 80 320 C 140 280, 180 200, 260 180 S 420 120, 500 150 S 640 80, 720 120 S 820 200, 840 280" />
-                </svg>
+            <img class="journey-map__illust" data-illust src="assets/images/illust/journey-map.webp" width="1920" height="1080"
+                alt="집에서 출발해 카페와 동물병원 공원을 지나 바다까지 가는 댕고 택시 지도 일러스트">
 
-                <div class="journey-point journey-point--home">
-                    <div class="journey-point__icon emoji emoji--block">🏠</div>
-                    <span class="journey-point__label">집</span>
-                </div>
-                <div class="journey-point journey-point--cafe">
-                    <div class="journey-point__icon emoji emoji--block">☕</div>
-                    <span class="journey-point__label">카페</span>
-                </div>
-                <div class="journey-point journey-point--hospital">
-                    <div class="journey-point__icon emoji emoji--block">🏥</div>
-                    <span class="journey-point__label">병원</span>
-                </div>
-                <div class="journey-point journey-point--park">
-                    <div class="journey-point__icon emoji emoji--block">🌳</div>
-                    <span class="journey-point__label">공원</span>
-                </div>
-                <div class="journey-point journey-point--beach">
-                    <div class="journey-point__icon emoji emoji--block">🏖️</div>
-                    <span class="journey-point__label">펜션/여행</span>
-                </div>
+            <ol class="journey-route" aria-label="댕고와 함께 가는 곳">
+                <li class="journey-route__stop"><span class="journey-route__dot"></span><span>집</span></li>
+                <li class="journey-route__stop"><span class="journey-route__dot"></span><span>카페</span></li>
+                <li class="journey-route__stop"><span class="journey-route__dot"></span><span>병원</span></li>
+                <li class="journey-route__stop"><span class="journey-route__dot"></span><span>공원</span></li>
+                <li class="journey-route__stop"><span class="journey-route__dot"></span><span>펜션/여행</span></li>
+            </ol>
 
-                <div class="journey-map__car">
-                    <img src="assets/images/taxi.png" alt="">
+            <div class="grid-4 features__cards">
+                <div class="card features__card">
+                    <h3 class="features__card-title">펫 미용실 이동</h3>
+                    <p class="features__card-desc">정기 예약 한 번이면<br>매주 자동으로 예약돼요</p>
+                    <img class="features__card-illust" data-illust src="assets/images/illust/feature-salon.webp" width="240" height="240" alt="">
+                </div>
+                <div class="card features__card">
+                    <h3 class="features__card-title">펫호텔 입퇴실</h3>
+                    <p class="features__card-desc">여행 가는 날<br>호텔 체크인과 체크아웃도 맡기세요</p>
+                    <img class="features__card-illust" data-illust src="assets/images/illust/feature-hotel.webp" width="240" height="240" alt="">
+                </div>
+                <div class="card features__card">
+                    <h3 class="features__card-title">가족 공유 계정</h3>
+                    <p class="features__card-desc">가족 누구나 한 계정으로<br>예약하고 이동 현황을 볼 수 있어요</p>
+                    <img class="features__card-illust" data-illust src="assets/images/illust/feature-family.webp" width="240" height="240" alt="">
+                </div>
+                <div class="card features__card">
+                    <h3 class="features__card-title">24시간 긴급 출동</h3>
+                    <p class="features__card-desc">새벽이나 주말에도<br>바로 부를 수 있어요</p>
+                    <img class="features__card-illust" data-illust src="assets/images/illust/feature-emergency.webp" width="240" height="240" alt="">
                 </div>
             </div>
         </div>
@@ -175,148 +188,51 @@
     <!-- TRIP FLOW (scroll feature) -->
     <section class="trip-flow section" id="usage">
         <div class="container">
-            <div class="trip-flow__header">
-                <h2 class="section-title">댕고는 이렇게 이동해요</h2>
-                <p class="section-sub">예약부터 도착까지, 5단계로 안전하게</p>
+            <div class="howto__header">
+                <h2 class="section-title">이렇게 이용해요</h2>
+                <p class="section-sub">예약부터 도착 확인까지 앱에서 다 해요</p>
+                <div class="howto__tabs">
+                    <button type="button" class="howto__tab howto__tab--active" data-group="0">📍 이동 예약하기</button>
+                    <button type="button" class="howto__tab" data-group="1">💳 간편 결제하기</button>
+                    <button type="button" class="howto__tab" data-group="2">🚕 편안한 운행하기</button>
+                </div>
             </div>
             <div class="trip-flow__layout">
                 <div class="trip-flow__steps">
-                    <article class="trip-flow__step is-active" data-step="0">
-                        <div class="trip-flow__step-marker">
-                            <span class="trip-flow__step-icon emoji emoji--block" aria-hidden="true">📅</span>
-                        </div>
+                    <article class="trip-flow__step is-active" data-step="0" data-group="0">
+                        <span class="trip-flow__step-num">01</span>
                         <div class="trip-flow__step-body">
-                            <h3 class="trip-flow__step-title"><span class="trip-flow__step-num">01</span> 예약하기</h3>
-                            <p class="trip-flow__step-desc">출발지와 도착지, 시간을 선택하면 맞춤 견적과 배차가 진행돼요.</p>
+                            <h3 class="trip-flow__step-title">아이 고르고 예약하기</h3>
+                            <p class="trip-flow__step-desc">함께 탈 아이를 고르고 바로 부르거나 원하는 시간에 예약하세요</p>
                         </div>
                     </article>
-                    <article class="trip-flow__step" data-step="1">
-                        <div class="trip-flow__step-marker">
-                            <span class="trip-flow__step-icon emoji emoji--block" aria-hidden="true">📍</span>
-                        </div>
+                    <article class="trip-flow__step" data-step="1" data-group="0">
+                        <span class="trip-flow__step-num">02</span>
                         <div class="trip-flow__step-body">
-                            <h3 class="trip-flow__step-title"><span class="trip-flow__step-num">02</span> 배차 확정</h3>
-                            <p class="trip-flow__step-desc">전문 드라이버가 배정되면 카카오톡/앱 알림으로 안내드려요.</p>
+                            <h3 class="trip-flow__step-title">요청사항 남기기</h3>
+                            <p class="trip-flow__step-desc">케이지 탑승이나 조용한 운행처럼 필요한 걸 미리 알려주세요</p>
                         </div>
                     </article>
-                    <article class="trip-flow__step" data-step="2">
-                        <div class="trip-flow__step-marker">
-                            <span class="trip-flow__step-icon emoji emoji--block" aria-hidden="true">🚗</span>
-                        </div>
+                    <article class="trip-flow__step" data-step="2" data-group="1">
+                        <span class="trip-flow__step-num">03</span>
                         <div class="trip-flow__step-body">
-                            <h3 class="trip-flow__step-title"><span class="trip-flow__step-num">03</span> 이동 중</h3>
-                            <p class="trip-flow__step-desc">실시간 위치와 예상 도착 시간을 지도에서 확인할 수 있어요.</p>
+                            <h3 class="trip-flow__step-title">요금 확인하고 결제하기</h3>
+                            <p class="trip-flow__step-desc">예상 요금을 먼저 확인하고 등록한 카드로 바로 결제해요</p>
                         </div>
                     </article>
-                    <article class="trip-flow__step" data-step="3">
-                        <div class="trip-flow__step-marker">
-                            <span class="trip-flow__step-icon emoji emoji--block" aria-hidden="true">💬</span>
-                        </div>
+                    <article class="trip-flow__step" data-step="3" data-group="2">
+                        <span class="trip-flow__step-num">04</span>
                         <div class="trip-flow__step-body">
-                            <h3 class="trip-flow__step-title"><span class="trip-flow__step-num">04</span> 실시간 소통</h3>
-                            <p class="trip-flow__step-desc">전화 없이도 앱 채팅으로 드라이버와 편하게 소통할 수 있어요.</p>
-                        </div>
-                    </article>
-                    <article class="trip-flow__step" data-step="4">
-                        <div class="trip-flow__step-marker">
-                            <span class="trip-flow__step-icon emoji emoji--block" aria-hidden="true">🏁</span>
-                        </div>
-                        <div class="trip-flow__step-body">
-                            <h3 class="trip-flow__step-title"><span class="trip-flow__step-num">05</span> 안전하게 도착</h3>
-                            <p class="trip-flow__step-desc">도착 알림과 함께 이동 리포트가 자동으로 제공돼요.</p>
+                            <h3 class="trip-flow__step-title">실시간으로 확인하기</h3>
+                            <p class="trip-flow__step-desc">기사님이 어디쯤 왔는지 지도에서 보고 바로 연락할 수 있어요</p>
                         </div>
                     </article>
                 </div>
-                <div class="trip-flow__preview">
-                    <div class="trip-flow__bubble">
-                        <img src="assets/images/taxi.png" alt="" class="trip-flow__bubble-car" aria-hidden="true"
-                            onerror="this.style.display='none'">
-                        <p>우리 아이만을 위한 전용 차량과 드라이버가 함께해요</p>
-                    </div>
-                    <div class="trip-flow__phone">
-                        <div class="trip-flow__phone-notch" aria-hidden="true"></div>
-                        <div class="trip-flow__screens">
-                            <div class="app-screen app-screen--booking is-active" data-screen="0">
-                                <div class="app-screen__status">예약하기</div>
-                                <div class="app-screen__card">
-                                    <p class="app-screen__label">출발지</p>
-                                    <p class="app-screen__value">서울 강남구 도산대로 123</p>
-                                </div>
-                                <div class="app-screen__card">
-                                    <p class="app-screen__label">도착지</p>
-                                    <p class="app-screen__value">서울 서초구 반포대로 456</p>
-                                </div>
-                                <div class="app-screen__calendar">
-                                    <div class="app-screen__calendar-head">3월 2026</div>
-                                    <div class="app-screen__calendar-grid">
-                                        <span></span><span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span>
-                                        <span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span class="is-selected">10</span><span>11</span>
-                                        <span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span>
-                                    </div>
-                                </div>
-                                <button type="button" class="app-screen__cta">견적 확인하기</button>
-                            </div>
-                            <div class="app-screen app-screen--dispatch" data-screen="1">
-                                <div class="app-screen__status app-screen__status--success">배차 확정</div>
-                                <div class="app-screen__driver-card">
-                                    <div class="app-screen__driver-avatar">이</div>
-                                    <div>
-                                        <p class="app-screen__driver-name">이동호 드라이버</p>
-                                        <p class="app-screen__driver-meta">★ 4.9 · 전문교육 이수</p>
-                                    </div>
-                                </div>
-                                <div class="app-screen__notify">
-                                    <span class="app-screen__notify-icon emoji">🔔</span>
-                                    <div>
-                                        <p class="app-screen__notify-title">배차가 완료됐어요</p>
-                                        <p class="app-screen__notify-desc">09:10 AM 출발 예정</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="app-screen app-screen--moving" data-screen="2">
-                                <div class="app-screen__map-header">
-                                    <span>이동 중</span>
-                                    <strong>예상 도착 10:24 AM</strong>
-                                </div>
-                                <div class="app-screen__map">
-                                    <div class="app-screen__map-pin app-screen__map-pin--start">출발</div>
-                                    <div class="app-screen__map-route"></div>
-                                    <div class="app-screen__map-pin app-screen__map-pin--end">도착</div>
-                                </div>
-                            </div>
-                            <div class="app-screen app-screen--chat" data-screen="3">
-                                <div class="app-screen__chat-header">
-                                    <div class="app-screen__driver-avatar">이</div>
-                                    <div>
-                                        <p class="app-screen__driver-name">이동호 드라이버</p>
-                                        <p class="app-screen__driver-meta">이동 중</p>
-                                    </div>
-                                </div>
-                                <div class="app-screen__chat-body">
-                                    <div class="app-screen__chat-bubble app-screen__chat-bubble--driver">
-                                        곧 도착할 예정이에요. 아이 상태는 편안해요 <span class="emoji">🐶</span>
-                                    </div>
-                                    <div class="app-screen__chat-bubble app-screen__chat-bubble--user">
-                                        감사합니다!
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="app-screen app-screen--arrival" data-screen="4">
-                                <div class="app-screen__status app-screen__status--success">도착 완료</div>
-                                <div class="app-screen__arrival-hero">
-                                    <span class="app-screen__arrival-icon emoji emoji--lg">🎉</span>
-                                    <p class="app-screen__arrival-title">안전하게 도착했어요!</p>
-                                </div>
-                                <div class="app-screen__report">
-                                    <p class="app-screen__report-title">이동 리포트</p>
-                                    <ul>
-                                        <li>이동 시간 54분</li>
-                                        <li>차량 온도 22°C 유지</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="trip-flow__screens">
+                    <img class="app-screen is-active" data-screen="0" data-illust src="assets/images/ui/howto-1.webp" alt="아이 고르고 예약하기 화면">
+                    <img class="app-screen" data-screen="1" data-illust src="assets/images/ui/howto-2.webp" alt="요청사항 남기기 화면">
+                    <img class="app-screen" data-screen="2" data-illust src="assets/images/ui/howto-3.webp" alt="요금 확인하고 결제하기 화면">
+                    <img class="app-screen" data-screen="3" data-illust src="assets/images/ui/howto-4.webp" alt="실시간으로 확인하기 화면">
                 </div>
             </div>
         </div>
@@ -327,110 +243,33 @@
         <div class="container landing-split__inner">
             <div class="landing-split__copy">
                 <h2 class="landing-split__title">
-                    <span class="landing-hl landing-hl--pink">소중한 시간</span>을<br>
-                    확보하세요
+                    <span class="landing-hl landing-hl--pink">택시 기다리는 시간</span>을<br>
+                    아껴드려요
                 </h2>
                 <p class="landing-split__desc">
-                    여러 번 시도하고 기다리는 시간 대신,<br>
-                    예약하고 편안하게 기다리면 돼요.
+                    승차 거부로 기다리던 40분<br>
+                    이제 아이와 산책하는 데 쓰세요
                 </p>
-                <div class="landing-compare">
-                    <div class="landing-compare__item landing-compare__item--gray">
-                        <p class="landing-compare__label">일반 택시</p>
-                        <p class="landing-compare__num">40<span style="font-size:1rem;opacity:.6">분</span></p>
-                    </div>
-                    <div class="landing-compare__item landing-compare__item--yellow">
-                        <p class="landing-compare__label">댕고</p>
-                        <p class="landing-compare__num">40<span style="font-size:1rem;opacity:.6">분</span></p>
-                    </div>
-                </div>
             </div>
-            <div class="landing-split__visual">
-                <div class="landing-placeholder landing-placeholder--split">
-                    <span>Time Compare</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- USE CASES — 말풍선 토글 -->
-    <section class="features section" id="usecases">
-        <div class="container">
-            <p class="section-label text-center">활용 사례</p>
-            <h2 class="section-title text-center">댕고 택시,<br>이렇게 활용해보세요</h2>
-            <p class="section-sub text-center">
-                반려동물과 함께하고 싶지만<br>
-                망설였던 그 순간들, 이제 댕고가 함께해요.
-            </p>
-
-            <div class="usecase-stack">
-                <div class="usecase-stack__row usecase-stack__row--1">
-                    <div class="usecase-card usecase-card--lg usecase-card--dark usecase-card--tail-center">
-                        <div class="usecase-card__body">
-                            <span class="usecase-card__tag">긴급 상황</span>
-                            <strong class="usecase-card__title"><mark class="hl">새벽</mark>에 갑자기 아이가 아픈데 어떡하지?</strong>
-                            <p class="usecase-card__desc">24시간 긴급출동, 지금 바로 부를 수 있어요.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="usecase-stack__row usecase-stack__row--2">
-                    <div class="usecase-card usecase-card--md usecase-card--white usecase-card--tail-right">
-                        <div class="usecase-card__body">
-                            <span class="usecase-card__tag">여행</span>
-                            <strong class="usecase-card__title"><mark class="hl">여행</mark> 중에 펫호텔 이동은 어떻게 하지?</strong>
-                            <p class="usecase-card__desc">체크인·체크아웃 이동을 댕고가 대신해드려요.</p>
-                        </div>
-                    </div>
-                    <div class="usecase-card usecase-card--md usecase-card--dark usecase-card--tail-left">
-                        <div class="usecase-card__body">
-                            <span class="usecase-card__tag">병원 진료</span>
-                            <strong class="usecase-card__title">오늘 <mark class="hl">진료</mark>인데 내가 데리러 못 가는데?</strong>
-                            <p class="usecase-card__desc">가족 공유 계정으로 누구든 대신 보낼 수 있어요.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="usecase-stack__row usecase-stack__row--3">
-                    <div class="usecase-card usecase-card--sm usecase-card--white usecase-card--tail-right">
-                        <div class="usecase-card__body">
-                            <span class="usecase-card__tag">정기 미용</span>
-                            <strong class="usecase-card__title">매주 <mark class="hl">미용실</mark> 예약, 매번 해야 하나?</strong>
-                            <p class="usecase-card__desc">정기 예약 한 번 설정하면 매주 자동으로 돼요.</p>
-                        </div>
-                    </div>
-                    <div class="usecase-card usecase-card--sm usecase-card--dark usecase-card--tail-left">
-                        <div class="usecase-card__body">
-                            <span class="usecase-card__tag">출장</span>
-                            <strong class="usecase-card__title">갑자기 <mark class="hl">출장</mark>인데 아이는 어떡하지?</strong>
-                            <p class="usecase-card__desc">댕고가 아이 이동을 대신 챙겨드려요.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="usecase-stack__taxi">
-                <img src="assets/images/taxi.png" alt="댕고 택시">
-                <span class="usecase-stack__beam usecase-stack__beam--1"></span>
-                <span class="usecase-stack__beam usecase-stack__beam--2"></span>
-            </div>
+            <img class="landing-split__illust" data-illust src="assets/images/illust/clock.webp" width="800" height="800"
+                alt="시계 일러스트">
         </div>
     </section>
 
     <!-- DRIVER -->
     <section class="driver section" id="driver">
         <div class="container">
-            <p class="section-label text-center">전문 드라이버</p>
+            <p class="section-label text-center">안심 관리</p>
             <h2 class="section-title text-center">
-                전문교육을 이수한<br>
-                <span class="color-primary">댕고드라이버</span>
+                믿고 맡길 수 있게<br>
+                <span class="color-primary">꼼꼼하게 관리해요</span>
             </h2>
-            <p class="section-sub text-center">드라이버 한 분 한 분을 직접 인터뷰하고 검증했어요</p>
+            <p class="section-sub text-center">드라이버와 차량을 댕고가 직접 관리해요</p>
             <div class="driver__layout">
                 <div class="driver__slides">
                     <div class="driver__track">
                         <div class="driver__slide-item is-active">
-                            <img src="assets/images/card/driver01.png" alt="댕고 드라이버 1">
+                            <img src="assets/images/card/driver01.webp" alt="댕고 드라이버 1">
                             <div class="driver__overlay">
                                 <div class="driver__overlay-badges">
                                     <span class="driver__badge driver__badge--verified">신원인증</span>
@@ -447,7 +286,7 @@
                             </div>
                         </div>
                         <div class="driver__slide-item">
-                            <img src="assets/images/card/driver02.png" alt="댕고 드라이버 2">
+                            <img src="assets/images/card/driver02.webp" alt="댕고 드라이버 2">
                             <div class="driver__overlay">
                                 <div class="driver__overlay-badges">
                                     <span class="driver__badge driver__badge--verified">신원인증</span>
@@ -464,7 +303,7 @@
                             </div>
                         </div>
                         <div class="driver__slide-item">
-                            <img src="assets/images/card/driver03.png" alt="댕고 드라이버 3">
+                            <img src="assets/images/card/driver03.webp" alt="댕고 드라이버 3">
                             <div class="driver__overlay">
                                 <div class="driver__overlay-badges">
                                     <span class="driver__badge driver__badge--verified">신원인증</span>
@@ -481,7 +320,7 @@
                             </div>
                         </div>
                         <div class="driver__slide-item">
-                            <img src="assets/images/card/driver04.png" alt="댕고 드라이버 4">
+                            <img src="assets/images/card/driver04.webp" alt="댕고 드라이버 4">
                             <div class="driver__overlay">
                                 <div class="driver__overlay-badges">
                                     <span class="driver__badge driver__badge--verified">신원인증</span>
@@ -506,27 +345,24 @@
                     </div>
                 </div>
                 <div class="driver__content">
-                    <ul class="driver__checklist">
+                    <ul class="system-features">
                         <li>
-                            <span class="check-icon">✓</span>
-                            <div>
-                                <strong>반려견 전문 교육</strong>
-                                <p>선발된 드라이버들은 전문 교육을 이수해요.</p>
-                            </div>
+                            <span class="system-features__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+                            </span>
+                            <div><strong>청결 관리</strong><p>탈 때마다 시트를 소독하고 냄새를 없애요</p></div>
                         </li>
                         <li>
-                            <span class="check-icon">✓</span>
-                            <div>
-                                <strong>안전 운전 인증</strong>
-                                <p>올바른 반려동물 이동을 위한 안전 교육을 받아요.</p>
-                            </div>
+                            <span class="system-features__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="9" rx="3"/><path d="M7 9V7a5 5 0 0110 0v2"/><path d="M9 13.5h6"/></svg>
+                            </span>
+                            <div><strong>반려동물 전용 시트</strong><p>차 안 온도와 급정거를 기록해 이동 리포트로 보내드려요</p></div>
                         </li>
                         <li>
-                            <span class="check-icon">✓</span>
-                            <div>
-                                <strong>응급 처치 교육 이수</strong>
-                                <p>반려동물 응급상황에 즉시 대응할 수 있어요.</p>
-                            </div>
+                            <span class="system-features__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4c0 1.5 2.2 3 5 3s5-1.5 5-3v-4"/></svg>
+                            </span>
+                            <div><strong>드라이버 정기 교육</strong><p>반려동물 돌봄과 응급 대처 교육을 정기적으로 받아요</p></div>
                         </li>
                     </ul>
                 </div>
@@ -542,24 +378,6 @@
                 댕고는 수많은 분들의<br>
                 <span class="color-point">신뢰</span>를 받고 있어요
             </h2>
-            <div class="review-stats">
-                <div class="review-stat">
-                    <span class="review-stat__label">평점</span>
-                    <span class="review-stat__value">4.8/5★</span>
-                </div>
-                <div class="review-stat">
-                    <span class="review-stat__label">누적 이용</span>
-                    <span class="review-stat__value">10K+</span>
-                </div>
-                <div class="review-stat">
-                    <span class="review-stat__label">드라이버</span>
-                    <span class="review-stat__value">300+</span>
-                </div>
-                <div class="review-stat">
-                    <span class="review-stat__label">만족도</span>
-                    <span class="review-stat__value review-stat__value--point">98%</span>
-                </div>
-            </div>
             <div class="review-marquee">
                 <div class="review-cards">
                     <div class="review-card">
@@ -665,25 +483,27 @@
     </section>
 
     <!-- CLOSING CTA -->
-    <section class="landing-hero landing-hero--closing" id="cta">
-        <div class="container">
-            <p class="landing-hero__tagline">당신의 반려생활,</p>
-            <h2 class="landing-hero__title">
-                댕고와 함께 <span class="landing-hl landing-hl--yellow">더 넓어지세요</span>
-            </h2>
-            <p class="landing-hero__sub">앱 다운로드하고 편리하고 안전한 이동을 경험하세요</p>
-            <div class="landing-hero__visual">
-                <img src="assets/images/main-mockup.png" alt="댕고 앱"
-                    class="landing-split__phone landing-img"
-                    onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-                <div class="landing-placeholder landing-placeholder--phone" hidden>
-                    <span>App Mockup</span>
+    <section class="landing-closing" id="cta">
+        <div class="container landing-closing__inner">
+            <div class="landing-closing__copy">
+                <p class="landing-closing__tagline">반려동물 전용 택시 댕고</p>
+                <h2 class="landing-closing__title">
+                    이번 주말<br><span class="landing-closing__mark">아이와 어디 갈까요?</span>
+                </h2>
+                <p class="landing-closing__sub">앱을 받고 첫 이동을 예약해보세요</p>
+                <div class="landing-closing__btns">
+                    <a href="#" class="btn-store btn-store--google">
+                        <img src="assets/images/icon/googleplay.webp" alt="">
+                        Google Play
+                    </a>
+                    <a href="#" class="btn-store btn-store--apple">
+                        <img src="assets/images/icon/appstore.webp" alt="">
+                        App Store
+                    </a>
                 </div>
             </div>
-            <div class="landing-download">
-                <a href="#" class="landing-download__btn">Google Play</a>
-                <a href="#" class="landing-download__btn">App Store</a>
-            </div>
+            <img class="landing-closing__mockup" src="assets/images/ui/cta-mockup.webp" width="1122" height="1402"
+                alt="댕고 앱 홈 화면을 띄운 휴대폰을 들고 있는 손" loading="lazy">
         </div>
     </section>
 

@@ -2,7 +2,8 @@
 // DangGO Main JavaScript — minimoremax landing
 // ============================================================
 
-gsap.registerPlugin(ScrollTrigger);
+const hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+if (hasGsap) gsap.registerPlugin(ScrollTrigger);
 
 function initHeroAnimation() {
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
@@ -27,28 +28,7 @@ function initHeaderScroll() {
 }
 
 function initScrollAnimations() {
-  gsap.utils.toArray('.landing-story__line, .landing-story__card').forEach((el) => {
-    gsap.from(el, {
-      scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' },
-      y: 24,
-      opacity: 0,
-      duration: 0.7,
-      ease: 'power2.out'
-    });
-  });
-
-  gsap.utils.toArray('.landing-moment').forEach((el, i) => {
-    gsap.from(el, {
-      scrollTrigger: { trigger: '.landing-moments', start: 'top 88%', toggleActions: 'play none none reverse' },
-      y: 12,
-      opacity: 0,
-      duration: 0.45,
-      delay: i * 0.04,
-      ease: 'power2.out'
-    });
-  });
-
-  gsap.utils.toArray('.moments-category').forEach((card, index) => {
+  gsap.utils.toArray('.features__card').forEach((card, index) => {
     gsap.from(card, {
       scrollTrigger: { trigger: card, start: 'top 88%', toggleActions: 'play none none reverse' },
       y: 32,
@@ -59,7 +39,7 @@ function initScrollAnimations() {
     });
   });
 
-  const journeyVisual = document.querySelector('.journey-map__visual');
+  const journeyVisual = document.querySelector('.journey-map__illust');
   if (journeyVisual) {
     gsap.from(journeyVisual, {
       scrollTrigger: { trigger: journeyVisual, start: 'top 85%', toggleActions: 'play none none reverse' },
@@ -80,7 +60,7 @@ function initScrollAnimations() {
     });
   });
 
-  gsap.utils.toArray('.landing-split__visual').forEach((el) => {
+  gsap.utils.toArray('.landing-split__illust').forEach((el) => {
     gsap.from(el, {
       scrollTrigger: { trigger: el, start: 'top 82%', toggleActions: 'play none none reverse' },
       x: 32,
@@ -101,6 +81,29 @@ function initScrollAnimations() {
     });
   });
 
+  gsap.utils.toArray('.journey-route__stop').forEach((stop, i) => {
+    gsap.from(stop, {
+      scrollTrigger: { trigger: '.journey-route', start: 'top 90%', toggleActions: 'play none none reverse' },
+      y: 16,
+      opacity: 0,
+      duration: 0.45,
+      delay: i * 0.08,
+      ease: 'back.out(1.6)'
+    });
+  });
+
+  ['.landing-closing__mockup'].forEach((sel) => {
+    const el = document.querySelector(sel);
+    if (!el) return;
+    gsap.from(el, {
+      scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' },
+      y: 40,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power3.out'
+    });
+  });
+
   const usecaseTaxi = document.querySelector('.usecase-stack__taxi');
   if (usecaseTaxi) {
     gsap.to(usecaseTaxi, {
@@ -112,18 +115,6 @@ function initScrollAnimations() {
       },
       x: '+=50',
       ease: 'none'
-    });
-  }
-
-  const bubble = document.querySelector('.trip-flow__bubble');
-  if (bubble) {
-    gsap.from(bubble, {
-      scrollTrigger: { trigger: '.trip-flow__preview', start: 'top 85%', toggleActions: 'play none none reverse' },
-      scaleX: 0.65,
-      opacity: 0,
-      x: -10,
-      duration: 0.65,
-      ease: 'back.out(1.4)'
     });
   }
 
@@ -139,7 +130,7 @@ function initScrollAnimations() {
     });
   });
 
-  gsap.utils.toArray('.driver__checklist li').forEach((item, index) => {
+  gsap.utils.toArray('.system-dash, .system-features li').forEach((item, index) => {
     gsap.from(item, {
       scrollTrigger: { trigger: item, start: 'top 88%', toggleActions: 'play none none reverse' },
       x: -20,
@@ -152,9 +143,11 @@ function initScrollAnimations() {
 }
 
 function initTripFlow() {
+  const section = document.querySelector('.trip-flow');
   const steps = document.querySelectorAll('.trip-flow__step');
   const screens = document.querySelectorAll('.trip-flow__screens .app-screen');
-  if (!steps.length || !screens.length) return;
+  const tabs = document.querySelectorAll('.howto__tab');
+  if (!section || !steps.length || !screens.length) return;
 
   let activeIndex = 0;
 
@@ -163,27 +156,73 @@ function initTripFlow() {
     activeIndex = index;
     steps.forEach((step, i) => step.classList.toggle('is-active', i === index));
     screens.forEach((screen, i) => screen.classList.toggle('is-active', i === index));
-
-    if (index === 3) {
-      gsap.fromTo(
-        '.app-screen--chat .app-screen__chat-bubble',
-        { y: 12, opacity: 0, scale: 0.94 },
-        { y: 0, opacity: 1, scale: 1, duration: 0.4, stagger: 0.1, ease: 'back.out(1.3)' }
-      );
-    }
+    // 상단 서비스 버튼: 현재 단계가 속한 그룹을 활성화
+    const group = steps[index].dataset.group;
+    tabs.forEach((tab) => tab.classList.toggle('howto__tab--active', tab.dataset.group === group));
   };
 
-  steps.forEach((step, index) => {
-    ScrollTrigger.create({
-      trigger: step,
-      start: 'top 70%',
-      end: 'bottom 30%',
-      onEnter: () => setActive(index),
-      onEnterBack: () => setActive(index)
+  // 서비스 버튼 클릭 → 해당 그룹 첫 단계로 스크롤 (기존 코드 동작)
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const first = section.querySelector(`.trip-flow__step[data-group="${tab.dataset.group}"]`);
+      if (!first) return;
+      const tabsBar = document.querySelector('.howto__tabs');
+      const offset = 64 + (tabsBar ? tabsBar.offsetHeight : 0) + 24;
+      window.scrollTo({ top: first.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
+      setActive(Number(first.dataset.step));
     });
   });
 
-  setActive(0);
+  // 단계를 눌러도 해당 화면으로 전환
+  let autoplay = null;
+  let paused = false;
+  steps.forEach((step, index) => {
+    step.setAttribute('tabindex', '0');
+    const select = () => {
+      setActive(index);
+      paused = true;
+      setTimeout(() => { paused = false; }, 6000);
+    };
+    step.addEventListener('click', select);
+    step.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); }
+    });
+  });
+
+  const mm = gsap.matchMedia();
+
+  // 태블릿·데스크톱: 휴대폰이 옆에 고정되고, 스크롤 위치에 맞춰 단계 전환
+  mm.add('(min-width: 768px)', () => {
+    steps.forEach((step, index) => {
+      ScrollTrigger.create({
+        trigger: step,
+        start: 'top 62%',
+        end: 'bottom 38%',
+        onEnter: () => setActive(index),
+        onEnterBack: () => setActive(index)
+      });
+    });
+  });
+
+  // 모바일: 휴대폰이 단계 위에 놓이므로 화면에 보일 때 자동 재생
+  mm.add('(max-width: 767px)', () => {
+    const tick = () => {
+      if (!paused) setActive((activeIndex + 1) % steps.length);
+    };
+    const st = ScrollTrigger.create({
+      trigger: section,
+      start: 'top 70%',
+      end: 'bottom 30%',
+      onToggle: (self) => {
+        clearInterval(autoplay);
+        if (self.isActive) autoplay = setInterval(tick, 2800);
+      }
+    });
+    return () => {
+      clearInterval(autoplay);
+      st.kill();
+    };
+  });
 }
 
 function initDriverSlider() {
@@ -201,7 +240,6 @@ function initDriverSlider() {
     slides[index].classList.add('is-active');
     dots.forEach((dot) => dot.classList.remove('is-active'));
     dots[index].classList.add('is-active');
-    track.style.transform = `translateX(-${index * 100}%)`;
   }
 
   dots.forEach((dot, index) => {
@@ -228,26 +266,6 @@ function initDriverSlider() {
   track.addEventListener('mouseleave', startAutoplay);
 }
 
-function initCountUp() {
-  document.querySelectorAll('.landing-compare__num').forEach((el) => {
-    const match = el.textContent.match(/\d+/);
-    if (!match) return;
-    const finalNumber = parseInt(match[0], 10);
-
-    gsap.from(el, {
-      scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' },
-      textContent: 0,
-      duration: 1.4,
-      ease: 'power1.out',
-      snap: { textContent: 1 },
-      onUpdate() {
-        const n = Math.ceil(this.targets()[0].textContent);
-        el.innerHTML = `${n}<span style="font-size:1rem;opacity:.6">분</span>`;
-      }
-    });
-  });
-}
-
 function initSmoothScroll() {
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
@@ -262,15 +280,34 @@ function initSmoothScroll() {
   });
 }
 
+// 일러스트: 파일이 로드된 경우에만 보이게 (없거나 로딩 전엔 자리를 차지하지 않음)
+function initIllustFallback() {
+  document.querySelectorAll('img[data-illust]').forEach((img) => {
+    const show = () => img.classList.add('is-loaded');
+    if (img.complete && img.naturalWidth > 0) show();
+    img.addEventListener('load', show);
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  initHeroAnimation();
+  initIllustFallback();
+  // GSAP 없이도 동작해야 하는 기능
   initHeaderScroll();
+  initDriverSlider();
+  initSmoothScroll();
+
+  // GSAP(CDN)이 막혀도 페이지가 깨지지 않도록 분리
+  if (!hasGsap) {
+    document.documentElement.classList.add('no-gsap');
+    return;
+  }
+
+  initHeroAnimation();
   initScrollAnimations();
   initTripFlow();
-  initDriverSlider();
-  initCountUp();
-  initSmoothScroll();
   ScrollTrigger.refresh();
 });
 
-window.addEventListener('resize', () => ScrollTrigger.refresh());
+window.addEventListener('load', () => {
+  if (hasGsap) ScrollTrigger.refresh();
+});

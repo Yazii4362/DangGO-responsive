@@ -2248,23 +2248,52 @@ mark.hl {
     width: 100%;
     height: 100%;
     pointer-events: none;
+    overflow: visible;
 }
 
+.journey-map__svg--tall { display: none; }
+
+/* 컨테이너 비율 = viewBox 비율이라 preserveAspectRatio="none"이어도 왜곡 없음.
+   non-scaling-stroke로 점선 간격을 화면 px 기준으로 고정 */
 .journey-map__route {
     fill: none;
     stroke: #F5C842;
     stroke-width: 6;
     stroke-linecap: round;
     stroke-dasharray: 4 14;
+    vector-effect: non-scaling-stroke;
 }
 
+.journey-map__route--base { opacity: 0.25; }
+
+.journey-map__reveal {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 40;
+    stroke-dasharray: 1;
+    stroke-dashoffset: var(--jm-offset, 0);
+}
+
+/* 지점: 아이콘 중심이 경로 앵커에 정확히 오도록 배치 */
 .journey-point {
     position: absolute;
+    left: calc(var(--x) / 900 * 100%);
+    top: calc(var(--y) / 420 * 100%);
+    transform: translate(-50%, -26px);
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 6px;
     z-index: 2;
+    transition: transform 0.35s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.journey-point__icon {
+    transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.journey-point.is-reached {
+    transform: translate(-50%, -26px) scale(1.08);
 }
 
 .journey-point__icon {
@@ -2286,23 +2315,22 @@ mark.hl {
     white-space: nowrap;
 }
 
-.journey-point--home     { left: 4%;  top: 68%; }
-.journey-point--cafe     { left: 22%; top: 34%; }
-.journey-point--hospital { left: 42%; top: 22%; }
-.journey-point--park     { left: 62%; top: 38%; }
-.journey-point--beach    { left: 82%; top: 58%; }
-
+/* 택시: JS가 경로 위 좌표(--car-x, --car-y %)와 각도를 넣어줌.
+   JS가 없을 때는 병원 앞 구간에 정지 */
 .journey-map__car {
     position: absolute;
-    left: 48%;
-    top: 42%;
+    left: var(--car-x, 44%);
+    top: var(--car-y, 37%);
     width: 88px;
     z-index: 3;
-    transform: rotate(-8deg);
-    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15));
+    transform: translate(-50%, -78%) rotate(var(--car-rot, -4deg)) scaleX(var(--car-flip, 1));
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+    pointer-events: none;
+    will-change: left, top, transform;
 }
 
 .journey-map__car img {
+    display: block;
     width: 100%;
     height: auto;
 }
@@ -3018,9 +3046,23 @@ mark.hl {
         padding: 60px 0;
     }
 
+    /* 모바일은 세로형 경로(viewBox 360×450)로 교체 */
     .journey-map__visual {
         margin-top: 32px;
-        aspect-ratio: 4 / 5;
+        aspect-ratio: 360 / 450;
+    }
+
+    .journey-map__svg--wide { display: none; }
+    .journey-map__svg--tall { display: block; }
+
+    .journey-point {
+        left: calc(var(--mx) / 360 * 100%);
+        top: calc(var(--my) / 450 * 100%);
+        transform: translate(-50%, -22px);
+    }
+
+    .journey-point.is-reached {
+        transform: translate(-50%, -22px) scale(1.08);
     }
 
     .journey-point__icon {
@@ -3033,16 +3075,10 @@ mark.hl {
         font-size: 0.75rem;
     }
 
-    .journey-point--home     { left: 6%;  top: 72%; }
-    .journey-point--cafe     { left: 18%; top: 38%; }
-    .journey-point--hospital { left: 38%; top: 18%; }
-    .journey-point--park     { left: 58%; top: 32%; }
-    .journey-point--beach    { left: 76%; top: 62%; }
-
     .journey-map__car {
         width: 64px;
-        left: 44%;
-        top: 48%;
+        left: var(--car-x, 50%);
+        top: var(--car-y, 42%);
     }
 
     .compare-cards {
