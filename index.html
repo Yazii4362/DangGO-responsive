@@ -192,9 +192,9 @@
                 <h2 class="section-title">이렇게 이용해요</h2>
                 <p class="section-sub">예약부터 도착 확인까지 앱에서 다 해요</p>
                 <div class="howto__tabs">
-                    <button type="button" class="howto__tab howto__tab--active" data-group="0">📍 이동 예약하기</button>
-                    <button type="button" class="howto__tab" data-group="1">💳 간편 결제하기</button>
-                    <button type="button" class="howto__tab" data-group="2">🚕 편안한 운행하기</button>
+                    <button type="button" class="howto__tab howto__tab--active" data-group="0">이동 예약하기</button>
+                    <button type="button" class="howto__tab" data-group="1">간편 결제하기</button>
+                    <button type="button" class="howto__tab" data-group="2">편안한 운행하기</button>
                 </div>
             </div>
             <div class="trip-flow__layout">
@@ -229,10 +229,39 @@
                     </article>
                 </div>
                 <div class="trip-flow__screens">
-                    <img class="app-screen is-active" data-screen="0" data-illust src="assets/images/ui/howto-1.webp" alt="아이 고르고 예약하기 화면">
-                    <img class="app-screen" data-screen="1" data-illust src="assets/images/ui/howto-2.webp" alt="요청사항 남기기 화면">
-                    <img class="app-screen" data-screen="2" data-illust src="assets/images/ui/howto-3.webp" alt="요금 확인하고 결제하기 화면">
-                    <img class="app-screen" data-screen="3" data-illust src="assets/images/ui/howto-4.webp" alt="실시간으로 확인하기 화면">
+                    <div class="phone" aria-label="댕고 앱 예약 화면">
+                        <div class="phone__notch"></div>
+                        <div class="app-screen is-active is-loaded" data-screen="0">
+                            <p class="mock__label">STEP 01 · 예약</p>
+                            <h4 class="mock__title">누구와<br>이동하나요?</h4>
+                            <div class="mock__pet is-selected"><span class="mock__avatar">구</span><div><strong>구름이</strong><small>말티즈 · 4.2kg</small></div><span class="mock__check">✓</span></div>
+                            <div class="mock__pet"><span class="mock__avatar mock__avatar--gray">두</span><div><strong>두비</strong><small>푸들 · 6.8kg</small></div></div>
+                            <div class="mock__field"><small>출발</small><strong>인천 부평구 산곡동</strong></div>
+                            <div class="mock__field"><small>도착</small><strong>서울 마포구 공덕동</strong></div>
+                            <div class="mock__cta">지금 부르기</div>
+                        </div>
+                        <div class="app-screen is-loaded" data-screen="1">
+                            <p class="mock__label">STEP 02 · 요청사항</p>
+                            <h4 class="mock__title">기사님께<br>미리 알려주세요</h4>
+                            <div class="mock__chips"><span class="is-on">케이지 탑승</span><span>조용한 운행</span><span class="is-on">멀미 주의</span><span>유모차 있음</span><span>병원 동행</span></div>
+                            <div class="mock__note">병원 진료 후 귀가해요.<br>천천히 운전 부탁드려요.</div>
+                            <div class="mock__cta">요청사항 저장</div>
+                        </div>
+                        <div class="app-screen is-loaded" data-screen="2">
+                            <p class="mock__label">STEP 03 · 결제</p>
+                            <h4 class="mock__title">요금 먼저<br>확인하세요</h4>
+                            <dl class="mock__fare"><div><dt>기본 요금</dt><dd>9,800원</dd></div><div><dt>거리 요금 · 12.4km</dt><dd>8,200원</dd></div><div><dt>반려동물 케어</dt><dd>포함</dd></div><div class="mock__fare-total"><dt>예상 요금</dt><dd>18,000원</dd></div></dl>
+                            <div class="mock__field"><small>결제 수단</small><strong>등록 카드 ·· 4362</strong></div>
+                            <div class="mock__cta">18,000원 결제하기</div>
+                        </div>
+                        <div class="app-screen is-loaded" data-screen="3">
+                            <p class="mock__label">STEP 04 · 실시간 확인</p>
+                            <h4 class="mock__title">기사님이<br>오고 있어요</h4>
+                            <div class="mock__map"><span class="mock__route"></span><span class="mock__pin mock__pin--start">출발</span><span class="mock__pin mock__pin--taxi">댕고</span><span class="mock__eta">7분</span></div>
+                            <div class="mock__pet"><span class="mock__avatar">강</span><div><strong>강*명 기사님</strong><small>신원인증 · 전문교육 이수</small></div></div>
+                            <div class="mock__cta mock__cta--ghost">기사님께 연락하기</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -251,14 +280,13 @@
                     이제 아이와 산책하는 데 쓰세요
                 </p>
             </div>
-            <svg class="landing-split__illust landing-split__clock" viewBox="0 0 200 200" role="img" aria-label="40분을 표시한 시계">
-                <circle class="landing-split__clock-face" cx="100" cy="100" r="88"/>
-                <path class="landing-split__clock-arc" d="M100.0 46.0A54 54 0 1 1 53.2 127.0"/>
-                <g class="landing-split__clock-ticks"><line x1="100.0" y1="34.0" x2="100.0" y2="22.0" class="is-major"/><line x1="135.0" y1="39.4" x2="139.0" y2="32.5"/><line x1="160.6" y1="65.0" x2="167.5" y2="61.0"/><line x1="166.0" y1="100.0" x2="178.0" y2="100.0" class="is-major"/><line x1="160.6" y1="135.0" x2="167.5" y2="139.0"/><line x1="135.0" y1="160.6" x2="139.0" y2="167.5"/><line x1="100.0" y1="166.0" x2="100.0" y2="178.0" class="is-major"/><line x1="65.0" y1="160.6" x2="61.0" y2="167.5"/><line x1="39.4" y1="135.0" x2="32.5" y2="139.0"/><line x1="34.0" y1="100.0" x2="22.0" y2="100.0" class="is-major"/><line x1="39.4" y1="65.0" x2="32.5" y2="61.0"/><line x1="65.0" y1="39.4" x2="61.0" y2="32.5"/></g>
-                <line class="landing-split__clock-hour" x1="100" y1="100" x2="100" y2="62"/>
-                <line class="landing-split__clock-min" x1="100" y1="100" x2="100" y2="34"/>
-                <circle cx="100" cy="100" r="6" class="landing-split__clock-pin"/>
-            </svg>
+            <figure class="wait-compare">
+                <img class="wait-compare__clock" src="assets/images/ui/clock-3d.webp" alt="40분을 가리키는 노란 3D 시계">
+                <div class="wait-compare__row"><span>일반 택시 · 승차 거부 대기</span><strong>40분</strong></div>
+                <div class="wait-compare__bar wait-compare__bar--long"><i></i></div>
+                <div class="wait-compare__row"><span>댕고 · 앱 예약</span><strong>30초</strong></div>
+                <div class="wait-compare__bar wait-compare__bar--short"><i></i></div>
+            </figure>
         </div>
     </section>
 
@@ -354,21 +382,21 @@
                     <ul class="system-features">
                         <li>
                             <span class="system-features__icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+                                <img src="assets/images/ui/care-clean.webp" alt="">
                             </span>
-                            <div><strong>청결 관리</strong><p>탈 때마다 시트를 소독하고 냄새를 없애요</p></div>
+                            <div><strong>탈 때마다 소독해요</strong><p>운행이 끝나면 시트와 손잡이를 소독하고, 냄새가 남지 않게 환기한 뒤 다음 예약을 받아요.</p></div>
                         </li>
                         <li>
                             <span class="system-features__icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="9" rx="3"/><path d="M7 9V7a5 5 0 0110 0v2"/><path d="M9 13.5h6"/></svg>
+                                <img src="assets/images/ui/care-seat.webp" alt="">
                             </span>
-                            <div><strong>반려동물 전용 시트</strong><p>차 안 온도와 급정거를 기록해 이동 리포트로 보내드려요</p></div>
+                            <div><strong>아이 자리부터 따로예요</strong><p>반려동물 전용 시트와 안전벨트 고리를 기본으로 갖춰, 급정거에도 아이가 미끄러지지 않게 해요.</p></div>
                         </li>
                         <li>
                             <span class="system-features__icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4c0 1.5 2.2 3 5 3s5-1.5 5-3v-4"/></svg>
+                                <img src="assets/images/ui/care-edu.webp" alt="">
                             </span>
-                            <div><strong>드라이버 정기 교육</strong><p>반려동물 돌봄과 응급 대처 교육을 정기적으로 받아요</p></div>
+                            <div><strong>교육받은 기사님만 운행해요</strong><p>신원인증을 마치고 반려동물 돌봄·응급 대처 교육을 이수한 기사님만 배차돼요.</p></div>
                         </li>
                     </ul>
                 </div>
