@@ -30,7 +30,7 @@ function initHeaderScroll() {
 function initScrollAnimations() {
   gsap.utils.toArray('.features__card').forEach((card, index) => {
     gsap.from(card, {
-      scrollTrigger: { trigger: card, start: 'top 88%', toggleActions: 'play none none reverse' },
+      scrollTrigger: { trigger: card, start: 'top 88%', toggleActions: 'play none none none' },
       y: 32,
       opacity: 0,
       duration: 0.55,
@@ -42,7 +42,7 @@ function initScrollAnimations() {
   const journeyVisual = document.querySelector('.journey-map__illust');
   if (journeyVisual) {
     gsap.from(journeyVisual, {
-      scrollTrigger: { trigger: journeyVisual, start: 'top 85%', toggleActions: 'play none none reverse' },
+      scrollTrigger: { trigger: journeyVisual, start: 'top 85%', toggleActions: 'play none none none' },
       y: 40,
       opacity: 0,
       duration: 0.75,
@@ -52,7 +52,7 @@ function initScrollAnimations() {
 
   gsap.utils.toArray('.landing-split__copy').forEach((el) => {
     gsap.from(el, {
-      scrollTrigger: { trigger: el, start: 'top 82%', toggleActions: 'play none none reverse' },
+      scrollTrigger: { trigger: el, start: 'top 82%', toggleActions: 'play none none none' },
       x: -32,
       opacity: 0,
       duration: 0.75,
@@ -62,7 +62,7 @@ function initScrollAnimations() {
 
   gsap.utils.toArray('.landing-split__illust').forEach((el) => {
     gsap.from(el, {
-      scrollTrigger: { trigger: el, start: 'top 82%', toggleActions: 'play none none reverse' },
+      scrollTrigger: { trigger: el, start: 'top 82%', toggleActions: 'play none none none' },
       x: 32,
       opacity: 0,
       duration: 0.75,
@@ -72,7 +72,7 @@ function initScrollAnimations() {
 
   gsap.utils.toArray('.usecase-card').forEach((card, index) => {
     gsap.from(card, {
-      scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none reverse' },
+      scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none none' },
       y: 40,
       opacity: 0,
       duration: 0.6,
@@ -83,7 +83,7 @@ function initScrollAnimations() {
 
   gsap.utils.toArray('.journey-route__stop').forEach((stop, i) => {
     gsap.from(stop, {
-      scrollTrigger: { trigger: '.journey-route', start: 'top 90%', toggleActions: 'play none none reverse' },
+      scrollTrigger: { trigger: '.journey-route', start: 'top 90%', toggleActions: 'play none none none' },
       y: 16,
       opacity: 0,
       duration: 0.45,
@@ -96,7 +96,7 @@ function initScrollAnimations() {
     const el = document.querySelector(sel);
     if (!el) return;
     gsap.from(el, {
-      scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' },
+      scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' },
       y: 40,
       opacity: 0,
       duration: 0.8,
@@ -122,7 +122,7 @@ function initScrollAnimations() {
     const body = step.querySelector('.trip-flow__step-body');
     if (!body) return;
     gsap.from(body, {
-      scrollTrigger: { trigger: step, start: 'top 88%', toggleActions: 'play none none reverse' },
+      scrollTrigger: { trigger: step, start: 'top 88%', toggleActions: 'play none none none' },
       y: 20,
       opacity: 0,
       duration: 0.5,
@@ -132,7 +132,7 @@ function initScrollAnimations() {
 
   gsap.utils.toArray('.system-dash, .system-features li').forEach((item, index) => {
     gsap.from(item, {
-      scrollTrigger: { trigger: item, start: 'top 88%', toggleActions: 'play none none reverse' },
+      scrollTrigger: { trigger: item, start: 'top 88%', toggleActions: 'play none none none' },
       x: -20,
       opacity: 0,
       duration: 0.5,
