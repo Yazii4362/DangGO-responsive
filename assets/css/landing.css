@@ -1395,3 +1395,58 @@ img[data-illust]:not(.is-loaded) {
         max-width: 200px;
     }
 }
+
+/* ===== 2026-12-15 중간 섹션 리디자인 ===== */
+/* 이용 방법: 앱 화면 목업 */
+.landing .trip-flow__screens{max-width:300px}
+.phone{position:relative;background:#fff;border:3px solid var(--lp-ink);border-radius:40px;padding:34px 20px 24px;box-shadow:10px 10px 0 var(--lp-yellow);min-height:540px}
+.phone__notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:90px;height:18px;background:var(--lp-ink);border-radius:10px}
+.phone .app-screen{display:none}
+.phone .app-screen.is-active{display:block}
+.mock__label{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:var(--lp-yellow-800);margin-bottom:10px}
+.mock__title{font-size:1.55rem;line-height:1.25;font-weight:900;margin-bottom:20px}
+.mock__pet{display:flex;align-items:center;gap:12px;padding:12px;border:2px solid #eee7d8;border-radius:16px;margin-bottom:10px}
+.mock__pet.is-selected{border-color:var(--lp-ink);background:#fffdf0}
+.mock__pet strong{display:block;font-size:.95rem}
+.mock__pet small{color:var(--lp-ink-2);font-size:.78rem}
+.mock__avatar{width:40px;height:40px;border-radius:50%;background:var(--lp-yellow);display:grid;place-items:center;font-weight:900;flex-shrink:0}
+.mock__avatar--gray{background:#eee7d8}
+.mock__check{margin-left:auto;width:24px;height:24px;border-radius:50%;background:var(--lp-ink);color:#fff;display:grid;place-items:center;font-size:.8rem}
+.mock__field{padding:12px 2px;border-bottom:1.5px solid #eee7d8}
+.mock__field small{display:block;color:var(--lp-ink-2);font-size:.75rem;margin-bottom:2px}
+.mock__cta{margin-top:22px;background:var(--lp-ink);color:#fff;text-align:center;font-weight:800;padding:15px;border-radius:14px}
+.mock__cta--ghost{background:#fff;color:var(--lp-ink);border:2px solid var(--lp-ink)}
+.mock__chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.mock__chips span{padding:9px 14px;border:2px solid #eee7d8;border-radius:999px;font-size:.85rem;font-weight:700}
+.mock__chips span.is-on{background:var(--lp-yellow);border-color:var(--lp-ink)}
+.mock__note{background:#fffdf0;border:1.5px dashed #d8cfb4;border-radius:14px;padding:14px;line-height:1.6;font-size:.9rem}
+.mock__fare div{display:flex;justify-content:space-between;padding:11px 2px;border-bottom:1.5px solid #eee7d8;font-size:.92rem}
+.mock__fare dt{color:var(--lp-ink-2)}
+.mock__fare dd{font-weight:800}
+.mock__fare .mock__fare-total{border-bottom:none;font-size:1.05rem}
+.mock__fare .mock__fare-total dt{color:var(--lp-ink);font-weight:900}
+.mock__map{position:relative;height:190px;background:#f7f3e6;border-radius:18px;overflow:hidden;margin-bottom:14px;background-image:linear-gradient(#e9e1cc 1.5px,transparent 1.5px),linear-gradient(90deg,#e9e1cc 1.5px,transparent 1.5px);background-size:36px 36px}
+.mock__route{position:absolute;left:34px;bottom:34px;width:150px;height:90px;border-left:4px solid var(--lp-ink);border-bottom:4px solid var(--lp-ink);border-bottom-left-radius:60px}
+.mock__pin{position:absolute;font-size:.72rem;font-weight:900;background:#fff;border:2px solid var(--lp-ink);border-radius:999px;padding:4px 10px}
+.mock__pin--start{left:14px;bottom:14px}
+.mock__pin--taxi{left:150px;top:26px;background:var(--lp-yellow)}
+.mock__eta{position:absolute;right:14px;top:14px;font-size:1.3rem;font-weight:900}
+
+/* 40분: 3D 시계 + 대기 비교 바 */
+.wait-compare{max-width:380px;justify-self:center;width:100%}
+.wait-compare__clock{width:min(300px,80%);display:block;margin:0 auto 8px;mix-blend-mode:multiply}
+.wait-compare__row{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;margin-top:14px}
+.wait-compare__row strong{font-size:1.5rem;font-weight:900}
+.wait-compare__bar{height:14px;background:#eee7d8;border-radius:4px;margin-top:6px;overflow:hidden}
+.wait-compare__bar i{display:block;height:100%}
+.wait-compare__bar--long i{width:100%;background:#c9c2ae}
+.wait-compare__bar--short i{width:6%;background:var(--lp-ink)}
+
+/* 안심 관리 div 3개: 민트 박스 제거, 에디토리얼 행 */
+.landing .system-features{gap:0}
+.landing .system-features li{background:none;border:none;border-top:2px solid var(--lp-ink);border-radius:0;padding:22px 4px;align-items:center}
+.landing .system-features li:last-child{border-bottom:2px solid var(--lp-ink)}
+.landing .system-features__icon{width:84px;height:84px;background:none;border-radius:0}
+.landing .system-features__icon img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.landing .system-features strong{font-size:1.15rem;font-weight:900}
+.landing .system-features p{line-height:1.65;color:var(--lp-ink-2)}
