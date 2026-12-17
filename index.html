@@ -9,11 +9,12 @@
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="assets/images/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
-    <meta name="theme-color" content="#F5F278">
+    <meta name="theme-color" content="#FAE862">
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/common.css">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/landing.css">
+    <link rel="stylesheet" href="assets/css/redesign.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 </head>
@@ -27,53 +28,358 @@
                     onerror="this.onerror=null; this.src='assets/images/danggo-logo.svg';">
             </a>
             <nav class="landing-header__nav" aria-label="주요 메뉴">
-                <a href="#journey">이동 범위</a>
-                <a href="#usage">이용 방법</a>
-                <a href="#driver">안심 관리</a>
-                <a href="#review">후기</a>
+                <a href="#brand">브랜드</a>
+                <a href="#how">서비스</a>
+                <a href="#review">리뷰</a>
+                <a href="#driver">드라이버</a>
             </nav>
-            <a href="#cta" class="landing-header__cta">앱 다운로드</a>
         </div>
     </header>
 
-    <!-- HERO (original yellow KV) -->
-    <section class="kv" id="hero">
-        <div class="kv__inner">
-            <div class="kv__text">
-                <h1 class="kv__title">
-                    <span class="kv__title-line">일상이 <mark class="hl">넓어지는</mark></span><br>
-                    <span class="kv__title-line">반려생활의 <mark class="hl hl--pink">시작</mark></span>
-                </h1>
-                <p class="kv__sub">
-                    <span class="kv__sub-line">정기적인 외출부터 특별한 여행까지</span><br>
-                    <span class="kv__sub-line"><strong class="kv__brand">댕고</strong>가 함께합니다</span>
-                </p>
-                <div class="kv__btns">
-                    <a href="#" class="btn-store btn-store--google">
-                        <img src="assets/images/icon/googleplay.webp" alt="">
-                        Google Play
-                    </a>
-                    <a href="#" class="btn-store btn-store--apple">
-                        <img src="assets/images/icon/appstore.webp" alt="">
-                        App Store
-                    </a>
-                </div>
+    <!-- ============================================================
+         HERO — 노란 히어로 (Figma 2026-12-17)
+         ============================================================ -->
+    <section class="dg-hero" id="hero">
+        <div class="dg-hero__rings" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="dg-hero__inner">
+            <span class="dg-hero__badge"><span class="emoji">🏆</span> 국내 1위 펫택시 앱</span>
+            <h1 class="dg-hero__title">DangGO!</h1>
+            <p class="dg-hero__sub">이동부터 케어까지 반려동물 외출의 모든 것</p>
+            <div class="dg-hero__btns">
+                <a href="#" class="dg-store dg-store--google">
+                    <img src="assets/images/icon/googleplay.webp" alt="">
+                    Google Play
+                </a>
+                <a href="#" class="dg-store dg-store--apple">
+                    <img src="assets/images/icon/appstore.webp" alt="">
+                    App Store
+                </a>
             </div>
-            <div class="kv__taxi-wrap">
-                <img class="kv__taxi" src="assets/images/taxi.webp" alt="댕고 택시">
-                <span class="kv__beam kv__beam--1"></span>
-                <span class="kv__beam kv__beam--2"></span>
-                <span class="pill-badge kv-badge pill-badge--pink   floating-badge floating-1"><span class="emoji">🚨</span> 24시간 긴급출동</span>
-                <span class="pill-badge kv-badge pill-badge--purple floating-badge floating-2"><span class="emoji">📱</span> 30초 간편예약</span>
-                <span class="pill-badge kv-badge pill-badge--green  floating-badge floating-3 pill-badge--sm"><span class="emoji">👨‍✈️</span> 전문 드라이버</span>
-                <span class="pill-badge kv-badge pill-badge--orange floating-badge floating-4 pill-badge--sm"><span class="emoji">📅</span> 정기 예약</span>
+
+            <div class="dg-hero__stage">
+                <img class="dg-hero__taxi" src="assets/images/taxi.webp" width="2958" height="1500"
+                    alt="반려견과 반려묘가 함께 타고 있는 댕고 펫택시">
+                <span class="dg-bubble dg-bubble--pink"><span class="emoji">🚨</span> 24시간 긴급출동</span>
+                <span class="dg-bubble dg-bubble--purple"><span class="emoji">📱</span> 30초 간편예약</span>
+                <span class="dg-bubble dg-bubble--orange"><span class="emoji">📅</span> 정기 예약</span>
+                <span class="dg-bubble dg-bubble--green"><span class="emoji">👨‍✈️</span> 전문 드라이버</span>
             </div>
         </div>
-        <div class="kv__road">
-            <span class="kv__scroll-hint">scroll ↓</span>
+        <div class="dg-hero__road" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============================================================
+         BRAND — 전환 카피
+         ============================================================ -->
+    <section class="dg-brand" id="brand">
+        <p class="dg-brand__copy"><span class="dg-brand__pink">이동부터</span> 케어까지<br>반려동물 외출의 모든 것</p>
+    </section>
+
+    <!-- ============================================================
+         HOW IT WORKS — 탭 3개 + 폰 목업 + 우측 3단계
+         ============================================================ -->
+    <section class="dg-how" id="how">
+        <div class="dg-container">
+            <p class="dg-eyebrow">How It Works</p>
+            <h2 class="dg-title">댕고, 어렵지 않아요!</h2>
+
+            <div class="dg-tabs" role="tablist" aria-label="댕고 이용 방법">
+                <button type="button" class="dg-tab is-active" role="tab" aria-selected="true" data-tab="0">
+                    <span class="emoji" aria-hidden="true">📍</span> 이동 예약하기
+                </button>
+                <button type="button" class="dg-tab" role="tab" aria-selected="false" data-tab="1">
+                    <span class="emoji" aria-hidden="true">💳</span> 간편 결제하기
+                </button>
+                <button type="button" class="dg-tab" role="tab" aria-selected="false" data-tab="2">
+                    <span class="emoji" aria-hidden="true">🚕</span> 편안한 운행하기
+                </button>
+            </div>
+
+            <div class="dg-how__panels">
+
+                <!-- TAB 01 · 이동 예약하기 -->
+                <div class="dg-panel is-active" role="tabpanel" data-panel="0">
+                    <div class="dg-panel__visual">
+                        <div class="dg-phone dg-phone--shot">
+                            <img src="assets/images/main-mockup.webp" width="917" height="1221"
+                                alt="댕고 앱 홈 화면" loading="lazy">
+                        </div>
+                        <div class="dg-phone__fare" aria-hidden="true">
+                            <span class="dg-phone__fare-label">• 예약 완료</span>
+                            <strong class="dg-phone__fare-title">미용실 · 정기 방문 예정</strong>
+                            <span class="dg-phone__fare-price">8,000<small>원</small></span>
+                            <span class="dg-phone__fare-chip">정기 예약 확정</span>
+                        </div>
+                    </div>
+                    <div class="dg-panel__info">
+                        <h3 class="dg-panel__title"><span class="dg-panel__num">1.</span> 원하는 시간에 바로 예약</h3>
+                        <ul class="dg-steps">
+                            <li class="dg-step">
+                                <span class="dg-step__icon"><span class="emoji" aria-hidden="true">🗺️</span></span>
+                                <div class="dg-step__body">
+                                    <strong>실시간 위치 기반 매칭</strong>
+                                    <p>현재 계신 곳과 가장 가까운 드라이버를 매칭해드릴게요.</p>
+                                </div>
+                            </li>
+                            <li class="dg-step">
+                                <span class="dg-step__icon"><span class="emoji" aria-hidden="true">📅</span></span>
+                                <div class="dg-step__body">
+                                    <strong>정기 예약 &amp; 반복 설정</strong>
+                                    <p>매주 같은 시간 방문이라면 정기 예약으로 한 번에 설정하세요.</p>
+                                </div>
+                            </li>
+                            <li class="dg-step">
+                                <span class="dg-step__icon"><span class="emoji" aria-hidden="true">🐾</span></span>
+                                <div class="dg-step__body">
+                                    <strong>반려동물 프로필 등록</strong>
+                                    <p>견종, 체중, 특이사항을 미리 등록하면 드라이버가 맞춤 케어를 준비해요.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- TAB 02 · 간편 결제하기 -->
+                <div class="dg-panel" role="tabpanel" data-panel="1" hidden>
+                    <div class="dg-panel__visual">
+                        <div class="dg-phone dg-phone--mock">
+                            <div class="dg-phone__notch" aria-hidden="true"></div>
+                            <div class="dg-app">
+                                <div class="dg-app__top"><span class="dg-app__logo">DangGO</span></div>
+                                <div class="dg-app__body">
+                                    <p class="dg-app__eyebrow">STEP 03 · 결제</p>
+                                    <h4 class="dg-app__title">요금 먼저<br>확인하세요</h4>
+                                    <dl class="dg-app__fare">
+                                        <div><dt>기본 요금</dt><dd>9,800원</dd></div>
+                                        <div><dt>거리 요금 · 12.4km</dt><dd>8,200원</dd></div>
+                                        <div><dt>반려동물 케어</dt><dd>포함</dd></div>
+                                        <div class="dg-app__fare-total"><dt>총 결제 금액</dt><dd>18,000원</dd></div>
+                                    </dl>
+                                    <div class="dg-app__card"><small>결제 수단</small><strong>등록 카드 ·· 4362</strong></div>
+                                    <div class="dg-app__cta">18,000원 결제하기</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dg-panel__info">
+                        <h3 class="dg-panel__title"><span class="dg-panel__num">2.</span> 요금 확인부터 결제까지 한 번에</h3>
+                        <ul class="dg-steps">
+                            <li class="dg-step">
+                                <span class="dg-step__icon"><span class="emoji" aria-hidden="true">🧮</span></span>
+                                <div class="dg-step__body">
+                                    <strong>예상 요금 미리 확인</strong>
+                                    <p>출발지와 도착지를 입력하면 예상 요금을 먼저 보여드려요.</p>
+                                </div>
+                            </li>
+                            <li class="dg-step">
+                                <span class="dg-step__icon"><span class="emoji" aria-hidden="true">💳</span></span>
+                                <div class="dg-step__body">
+                                    <strong>등록 카드로 간편 결제</strong>
+                                    <p>한 번 등록한 카드로 앱에서 바로 결제할 수 있어요.</p>
+                                </div>
+                            </li>
+                            <li class="dg-step">
+                                <span class="dg-step__icon"><span class="emoji" aria-hidden="true">🧾</span></span>
+                                <div class="dg-step__body">
+                                    <strong>영수증 · 결제 내역 저장</strong>
+                                    <p>이동이 끝나면 영수증과 결제 내역이 앱에 자동으로 저장돼요.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- TAB 03 · 편안한 운행하기 -->
+                <div class="dg-panel" role="tabpanel" data-panel="2" hidden>
+                    <div class="dg-panel__visual">
+                        <div class="dg-phone dg-phone--mock">
+                            <div class="dg-phone__notch" aria-hidden="true"></div>
+                            <div class="dg-app">
+                                <div class="dg-app__top"><span class="dg-app__logo">DangGO</span></div>
+                                <div class="dg-app__body">
+                                    <p class="dg-app__eyebrow">STEP 04 · 운행 중</p>
+                                    <h4 class="dg-app__title">기사님이<br>오고 있어요</h4>
+                                    <div class="dg-app__map">
+                                        <span class="dg-app__route"></span>
+                                        <span class="dg-app__pin dg-app__pin--start">출발</span>
+                                        <span class="dg-app__pin dg-app__pin--taxi">댕고</span>
+                                        <span class="dg-app__eta">7분</span>
+                                    </div>
+                                    <div class="dg-app__driver">
+                                        <span class="dg-app__avatar">강</span>
+                                        <div><strong>강*명 기사님</strong><small>신원인증 · 전문교육 이수</small></div>
+                                    </div>
+                                    <div class="dg-app__cta">기사님께 연락하기</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dg-panel__info">
+                        <h3 class="dg-panel__title"><span class="dg-panel__num">3.</span> 아이와 편안하게 이동해요</h3>
+                        <ul class="dg-steps">
+                            <li class="dg-step">
+                                <span class="dg-step__icon"><span class="emoji" aria-hidden="true">📍</span></span>
+                                <div class="dg-step__body">
+                                    <strong>실시간 위치 확인</strong>
+                                    <p>기사님의 위치와 도착 예정 시간을 지도에서 실시간으로 확인하세요.</p>
+                                </div>
+                            </li>
+                            <li class="dg-step">
+                                <span class="dg-step__icon"><span class="emoji" aria-hidden="true">📞</span></span>
+                                <div class="dg-step__body">
+                                    <strong>기사님과 바로 연락</strong>
+                                    <p>운행 중에도 앱에서 기사님께 바로 연락할 수 있어요.</p>
+                                </div>
+                            </li>
+                            <li class="dg-step">
+                                <span class="dg-step__icon"><span class="emoji" aria-hidden="true">🔔</span></span>
+                                <div class="dg-step__body">
+                                    <strong>도착 알림</strong>
+                                    <p>아이가 도착하면 가족에게 도착 알림이 전송돼요.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </section>
 
+    <!-- ============================================================
+         FEATURES — 지도 일러스트 + 노란 카드 4개
+         ============================================================ -->
+    <section class="dg-features" id="features">
+        <div class="dg-container">
+            <div class="dg-features__head">
+                <p class="dg-eyebrow">Features</p>
+                <h2 class="dg-title">댕고 택시,<br>이렇게 활용해보세요</h2>
+                <p class="dg-sub">더 나은 반려생활을 위한 댕고의 한 걸음,<br>반려동물과의 모든 외출을 책임질게요.</p>
+            </div>
+
+            <figure class="dg-features__map">
+                <img src="assets/images/ui/feature-map.svg" width="860" height="560"
+                    alt="출발지에서 목적지까지 이어지는 길을 노란 위치 핀으로 가리키는 접힌 지도 일러스트" loading="lazy">
+            </figure>
+
+            <div class="dg-fcards">
+                <article class="dg-fcard">
+                    <h3 class="dg-fcard__title">펫 미용실 이동</h3>
+                    <p class="dg-fcard__desc">정기 예약 설정 한 번으로<br>매주 자동 예약</p>
+                    <img class="dg-fcard__icon" src="assets/images/ui/feat-groom-t.webp" width="480" height="480" alt="" loading="lazy">
+                </article>
+                <article class="dg-fcard">
+                    <h3 class="dg-fcard__title">펫호텔 입퇴실</h3>
+                    <p class="dg-fcard__desc">여행 중 펫호텔 체크인,<br>체크아웃 이동도!</p>
+                    <img class="dg-fcard__icon" src="assets/images/ui/feat-hotel-t.webp" width="480" height="480" alt="" loading="lazy">
+                </article>
+                <article class="dg-fcard">
+                    <h3 class="dg-fcard__title">가족 공유 계정</h3>
+                    <p class="dg-fcard__desc">가족 전원이 하나의 계정으로 예약하고 현황을 공유할 수 있어요.</p>
+                    <img class="dg-fcard__icon" src="assets/images/ui/feat-family-t.webp" width="480" height="480" alt="" loading="lazy">
+                </article>
+                <article class="dg-fcard">
+                    <h3 class="dg-fcard__title">24시간 긴급 출동</h3>
+                    <p class="dg-fcard__desc">새벽, 주말, 공휴일 관계없이 언제든 긴급 이동을 지원해요.</p>
+                    <img class="dg-fcard__icon" src="assets/images/ui/feat-emergency-t.webp" width="480" height="480" alt="" loading="lazy">
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         DRIVER — 드라이버 카드 + 우측 검증 4항목
+         ============================================================ -->
+    <section class="dg-driver" id="driver">
+        <div class="dg-container">
+            <p class="dg-eyebrow">Driver</p>
+            <h2 class="dg-title">전문교육을 이수한<br><em class="dg-pink">댕고드라이버</em>를 만나보세요</h2>
+            <p class="dg-sub">모든 댕고 드라이버는 엄격한 심사와 전문 교육을 거칩니다.<br>소중한 아이를 믿고 맡겨보세요.</p>
+
+            <div class="dg-driver__layout">
+                <div class="dg-driver__slides">
+                    <div class="dg-driver__track">
+                        <figure class="dg-driver__slide is-active">
+                            <img src="assets/images/card/driver01.webp" width="960" height="1264" alt="댕고 드라이버 권*연 기사님" loading="lazy">
+                            <figcaption class="dg-driver__overlay">
+                                <span class="dg-chip dg-chip--green">✅ 신원인증 완료</span>
+                                <span class="dg-chip dg-chip--yellow">🎓 전문교육 이수</span>
+                                <span class="dg-chip dg-chip--gray">🚕 1,934회</span>
+                            </figcaption>
+                            <div class="dg-driver__name">권*연 기사님 <span class="dg-stars" aria-hidden="true">★★★★★</span> <span class="dg-driver__score">4.89</span></div>
+                        </figure>
+                        <figure class="dg-driver__slide">
+                            <img src="assets/images/card/driver02.webp" width="480" height="682" alt="댕고 드라이버 이*훈 기사님" loading="lazy">
+                            <figcaption class="dg-driver__overlay">
+                                <span class="dg-chip dg-chip--green">✅ 신원인증 완료</span>
+                                <span class="dg-chip dg-chip--yellow">🎓 전문교육 이수</span>
+                                <span class="dg-chip dg-chip--gray">🚕 980회</span>
+                            </figcaption>
+                            <div class="dg-driver__name">이*훈 기사님 <span class="dg-stars" aria-hidden="true">★★★★★</span> <span class="dg-driver__score">4.92</span></div>
+                        </figure>
+                        <figure class="dg-driver__slide">
+                            <img src="assets/images/card/driver03.webp" width="960" height="1264" alt="댕고 드라이버 김*민 기사님" loading="lazy">
+                            <figcaption class="dg-driver__overlay">
+                                <span class="dg-chip dg-chip--green">✅ 신원인증 완료</span>
+                                <span class="dg-chip dg-chip--yellow">🎓 전문교육 이수</span>
+                                <span class="dg-chip dg-chip--gray">🚕 1,105회</span>
+                            </figcaption>
+                            <div class="dg-driver__name">김*민 기사님 <span class="dg-stars" aria-hidden="true">★★★★★</span> <span class="dg-driver__score">4.87</span></div>
+                        </figure>
+                        <figure class="dg-driver__slide">
+                            <img src="assets/images/card/driver04.webp" width="960" height="1264" alt="댕고 드라이버 박*준 기사님" loading="lazy">
+                            <figcaption class="dg-driver__overlay">
+                                <span class="dg-chip dg-chip--green">✅ 신원인증 완료</span>
+                                <span class="dg-chip dg-chip--yellow">🎓 전문교육 이수</span>
+                                <span class="dg-chip dg-chip--gray">🚕 876회</span>
+                            </figcaption>
+                            <div class="dg-driver__name">박*준 기사님 <span class="dg-stars" aria-hidden="true">★★★★★</span> <span class="dg-driver__score">4.91</span></div>
+                        </figure>
+                    </div>
+                    <div class="dg-driver__dots">
+                        <button type="button" class="dg-driver__dot is-active" data-index="0" aria-label="1번 기사님"></button>
+                        <button type="button" class="dg-driver__dot" data-index="1" aria-label="2번 기사님"></button>
+                        <button type="button" class="dg-driver__dot" data-index="2" aria-label="3번 기사님"></button>
+                        <button type="button" class="dg-driver__dot" data-index="3" aria-label="4번 기사님"></button>
+                    </div>
+                </div>
+
+                <div class="dg-driver__info">
+                    <h3 class="dg-driver__info-title">우리 아이를 맡길 수 있는<br>사람인지 직접 확인했어요</h3>
+                    <ul class="dg-checks">
+                        <li class="dg-check">
+                            <span class="dg-check__icon"><span class="emoji" aria-hidden="true">👨‍🏫</span></span>
+                            <div class="dg-check__body">
+                                <strong>반려동물 전문 교육</strong>
+                                <p>40시간 이상 응급처치·행동 이해 교육 이수.</p>
+                            </div>
+                        </li>
+                        <li class="dg-check">
+                            <span class="dg-check__icon"><span class="emoji" aria-hidden="true">🕵️</span></span>
+                            <div class="dg-check__body">
+                                <strong>신원 &amp; 범죄 이력 조회</strong>
+                                <p>입사 전 신원조회 및 범죄이력 확인 완료</p>
+                            </div>
+                        </li>
+                        <li class="dg-check">
+                            <span class="dg-check__icon"><span class="emoji" aria-hidden="true">🧼</span></span>
+                            <div class="dg-check__body">
+                                <strong>펫 전용 차량 관리</strong>
+                                <p>정기 점검·방역 확인 및 전용 장비 구비</p>
+                            </div>
+                        </li>
+                        <li class="dg-check">
+                            <span class="dg-check__icon"><span class="emoji" aria-hidden="true">⭐</span></span>
+                            <div class="dg-check__body">
+                                <strong>지속적인 평점 관리</strong>
+                                <p>평점 미달 시 즉시 재교육</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- STORY — 문제 제기 + 고민 말풍선 + 댕고 -->
     <section class="features section" id="usecases">
@@ -140,374 +446,62 @@
         </div>
     </section>
 
-    <!-- JOURNEY MAP -->
-    <section class="journey-map section" id="journey">
-        <div class="container">
-            <p class="section-label text-center">이동 범위</p>
-            <h2 class="section-title text-center">갈 수 있는 곳이 늘어납니다</h2>
-            <p class="section-sub text-center">미용실, 병원, 호텔까지. 이동 때문에 포기했던 일정이 없어집니다</p>
+    <!-- ============================================================
+         REVIEW — 지표 + 후기 카드 (Figma 2026-12-17)
+         ============================================================ -->
+    <section class="dg-review" id="review">
+        <div class="dg-container">
+            <p class="dg-eyebrow">Review</p>
+            <h2 class="dg-title dg-review__title">댕고는<br>수많은 분들의<br><em class="dg-pink">신뢰</em>를 받고 있어요</h2>
 
-            <img class="journey-map__illust" data-illust src="assets/images/illust/journey-map.webp" width="1920" height="1080"
-                alt="집에서 출발해 카페와 동물병원 공원을 지나 바다까지 가는 댕고 택시 지도 일러스트">
-
-            <ol class="journey-route" aria-label="댕고와 함께 가는 곳">
-                <li class="journey-route__stop"><span class="journey-route__dot"></span><span>집</span></li>
-                <li class="journey-route__stop"><span class="journey-route__dot"></span><span>카페</span></li>
-                <li class="journey-route__stop"><span class="journey-route__dot"></span><span>병원</span></li>
-                <li class="journey-route__stop"><span class="journey-route__dot"></span><span>공원</span></li>
-                <li class="journey-route__stop"><span class="journey-route__dot"></span><span>펜션/여행</span></li>
-            </ol>
-
-            <div class="grid-4 features__cards">
-                <div class="card features__card">
-                    <h3 class="features__card-title">펫 미용실 이동</h3>
-                    <p class="features__card-desc">정기 예약 한 번이면<br>매주 자동으로 예약돼요</p>
-                    <img class="features__card-icon" src="assets/images/ui/feat-groom.webp" alt="">
+            <div class="dg-review__stats">
+                <div class="dg-stat">
+                    <span class="dg-stat__label">평점</span>
+                    <strong class="dg-stat__value">4.8/5★</strong>
                 </div>
-                <div class="card features__card">
-                    <h3 class="features__card-title">펫호텔 입퇴실</h3>
-                    <p class="features__card-desc">여행 가는 날<br>호텔 체크인과 체크아웃도 맡기세요</p>
-                    <img class="features__card-icon" src="assets/images/ui/feat-hotel.webp" alt="">
+                <div class="dg-stat">
+                    <span class="dg-stat__label">누적 이용객 수</span>
+                    <strong class="dg-stat__value">10K+</strong>
                 </div>
-                <div class="card features__card">
-                    <h3 class="features__card-title">가족 공유 계정</h3>
-                    <p class="features__card-desc">가족 누구나 한 계정으로<br>예약하고 이동 현황을 볼 수 있어요</p>
-                    <img class="features__card-icon" src="assets/images/ui/feat-family.webp" alt="">
+                <div class="dg-stat">
+                    <span class="dg-stat__label">전문 드라이버</span>
+                    <strong class="dg-stat__value">300+</strong>
                 </div>
-                <div class="card features__card">
-                    <h3 class="features__card-title">24시간 긴급 출동</h3>
-                    <p class="features__card-desc">새벽이나 주말에도<br>바로 부를 수 있어요</p>
-                    <img class="features__card-icon" src="assets/images/ui/feat-emergency.webp" alt="">
+                <div class="dg-stat">
+                    <span class="dg-stat__label">재이용의사</span>
+                    <strong class="dg-stat__value">98%</strong>
                 </div>
             </div>
-        </div>
-    </section>
+            <p class="dg-review__note">• 구글플레이, 앱스토어 2026년 2월 기준</p>
 
-    <!-- TRIP FLOW (scroll feature) -->
-    <section class="trip-flow section" id="usage">
-        <div class="container">
-            <div class="howto__header">
-                <h2 class="section-title">이렇게 이용해요</h2>
-                <p class="section-sub">예약, 결제, 기사님 위치 확인까지 앱 하나로 끝납니다</p>
-                <div class="howto__tabs">
-                    <button type="button" class="howto__tab howto__tab--active" data-group="0">이동 예약하기</button>
-                    <button type="button" class="howto__tab" data-group="1">간편 결제하기</button>
-                    <button type="button" class="howto__tab" data-group="2">편안한 운행하기</button>
-                </div>
-            </div>
-            <div class="trip-flow__layout">
-                <div class="trip-flow__steps">
-                    <article class="trip-flow__step is-active" data-step="0" data-group="0">
-                        <span class="trip-flow__step-num">01</span>
-                        <div class="trip-flow__step-body">
-                            <h3 class="trip-flow__step-title">아이 고르고 예약하기</h3>
-                            <p class="trip-flow__step-desc">함께 탈 아이를 고르고 바로 부르거나 원하는 시간에 예약하세요</p>
-                        </div>
-                    </article>
-                    <article class="trip-flow__step" data-step="1" data-group="0">
-                        <span class="trip-flow__step-num">02</span>
-                        <div class="trip-flow__step-body">
-                            <h3 class="trip-flow__step-title">요청사항 남기기</h3>
-                            <p class="trip-flow__step-desc">케이지 탑승이나 조용한 운행처럼 필요한 걸 미리 알려주세요</p>
-                        </div>
-                    </article>
-                    <article class="trip-flow__step" data-step="2" data-group="1">
-                        <span class="trip-flow__step-num">03</span>
-                        <div class="trip-flow__step-body">
-                            <h3 class="trip-flow__step-title">요금 확인하고 결제하기</h3>
-                            <p class="trip-flow__step-desc">예상 요금을 먼저 확인하고 등록한 카드로 바로 결제해요</p>
-                        </div>
-                    </article>
-                    <article class="trip-flow__step" data-step="3" data-group="2">
-                        <span class="trip-flow__step-num">04</span>
-                        <div class="trip-flow__step-body">
-                            <h3 class="trip-flow__step-title">실시간으로 확인하기</h3>
-                            <p class="trip-flow__step-desc">기사님이 어디쯤 왔는지 지도에서 보고 바로 연락할 수 있어요</p>
-                        </div>
-                    </article>
-                </div>
-                <div class="trip-flow__screens">
-                    <div class="phone" aria-label="댕고 앱 예약 화면">
-                        <div class="phone__notch"></div>
-                        <div class="app-screen is-active is-loaded" data-screen="0">
-                            <p class="mock__label">STEP 01 · 예약</p>
-                            <h4 class="mock__title">누구와<br>이동하나요?</h4>
-                            <div class="mock__pet is-selected"><span class="mock__avatar">구</span><div><strong>구름이</strong><small>말티즈 · 4.2kg</small></div><span class="mock__check">✓</span></div>
-                            <div class="mock__pet"><span class="mock__avatar mock__avatar--gray">두</span><div><strong>두비</strong><small>푸들 · 6.8kg</small></div></div>
-                            <div class="mock__field"><small>출발</small><strong>인천 부평구 산곡동</strong></div>
-                            <div class="mock__field"><small>도착</small><strong>서울 마포구 공덕동</strong></div>
-                            <div class="mock__cta">지금 부르기</div>
-                        </div>
-                        <div class="app-screen is-loaded" data-screen="1">
-                            <p class="mock__label">STEP 02 · 요청사항</p>
-                            <h4 class="mock__title">기사님께<br>미리 알려주세요</h4>
-                            <div class="mock__chips"><span class="is-on">케이지 탑승</span><span>조용한 운행</span><span class="is-on">멀미 주의</span><span>유모차 있음</span><span>병원 동행</span></div>
-                            <div class="mock__note">병원 진료 후 귀가해요.<br>천천히 운전 부탁드려요.</div>
-                            <div class="mock__cta">요청사항 저장</div>
-                        </div>
-                        <div class="app-screen is-loaded" data-screen="2">
-                            <p class="mock__label">STEP 03 · 결제</p>
-                            <h4 class="mock__title">요금 먼저<br>확인하세요</h4>
-                            <dl class="mock__fare"><div><dt>기본 요금</dt><dd>9,800원</dd></div><div><dt>거리 요금 · 12.4km</dt><dd>8,200원</dd></div><div><dt>반려동물 케어</dt><dd>포함</dd></div><div class="mock__fare-total"><dt>예상 요금</dt><dd>18,000원</dd></div></dl>
-                            <div class="mock__field"><small>결제 수단</small><strong>등록 카드 ·· 4362</strong></div>
-                            <div class="mock__cta">18,000원 결제하기</div>
-                        </div>
-                        <div class="app-screen is-loaded" data-screen="3">
-                            <p class="mock__label">STEP 04 · 실시간 확인</p>
-                            <h4 class="mock__title">기사님이<br>오고 있어요</h4>
-                            <div class="mock__map"><span class="mock__route"></span><span class="mock__pin mock__pin--start">출발</span><span class="mock__pin mock__pin--taxi">댕고</span><span class="mock__eta">7분</span></div>
-                            <div class="mock__pet"><span class="mock__avatar">강</span><div><strong>강*명 기사님</strong><small>신원인증 · 전문교육 이수</small></div></div>
-                            <div class="mock__cta mock__cta--ghost">기사님께 연락하기</div>
-                        </div>
+            <div class="dg-review__cards">
+                <article class="dg-rcard">
+                    <img class="dg-rcard__img" src="assets/images/card/reviewcard01.webp" width="1110" height="1690"
+                        alt="차 안에서 편안히 잠든 반려견" loading="lazy">
+                    <div class="dg-rcard__body">
+                        <div class="dg-rcard__stars" aria-label="별점 5점">★★★★★</div>
+                        <p class="dg-rcard__who"><strong>조이</strong><span>5회 이용자</span></p>
+                        <p class="dg-rcard__text">대형견이고 여러군데 이용하다보니 비용을 이상하게 산정하는 곳도 있고, 예약하기 힘들 때도 많았어요. 근데 댕고는 대형 이동장까지 미리 준비해 오셨어요. 섬세함이 다른 것 같아요. 진짜 최고!</p>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- COMPARE -->
-    <section class="landing-split landing-split--reverse" id="compare">
-        <div class="container landing-split__inner">
-            <div class="landing-split__copy">
-                <h2 class="landing-split__title">
-                    <span class="landing-hl landing-hl--pink">택시 기다리는 시간</span>을<br>
-                    아껴드려요
-                </h2>
-                <p class="landing-split__desc">
-                    승차 거부로 기다리던 40분<br>
-                    이제 아이와 산책하는 데 쓰세요
-                </p>
-            </div>
-            <figure class="wait-compare">
-                <img class="wait-compare__clock" src="assets/images/ui/clock-3d.webp" alt="40분을 가리키는 노란 3D 시계">
-                <div class="wait-compare__row"><span>일반 택시 · 승차 거부 대기</span><strong>40분</strong></div>
-                <div class="wait-compare__bar wait-compare__bar--long"><i></i></div>
-                <div class="wait-compare__row"><span>댕고 · 앱 예약</span><strong>30초</strong></div>
-                <div class="wait-compare__bar wait-compare__bar--short"><i></i></div>
-            </figure>
-        </div>
-    </section>
-
-    <!-- DRIVER -->
-    <section class="driver section" id="driver">
-        <div class="container">
-            <p class="section-label text-center">안심 관리</p>
-            <h2 class="section-title text-center">
-                기사님은 전원 정규직입니다
-            </h2>
-            <p class="section-sub text-center">그때그때 바뀌는 플랫폼 기사가 아닙니다. 댕고가 직접 채용하고 교육한 기사님이 운행합니다</p>
-            <div class="driver__layout">
-                <div class="driver__slides">
-                    <div class="driver__track">
-                        <div class="driver__slide-item is-active">
-                            <img src="assets/images/card/driver01.webp" alt="댕고 드라이버 1">
-                            <div class="driver__overlay">
-                                <div class="driver__overlay-badges">
-                                    <span class="driver__badge driver__badge--verified">신원인증</span>
-                                    <span class="driver__badge driver__badge--edu">정규직</span>
-                                    <span class="driver__badge driver__badge--trips">1,240회</span>
-                                </div>
-                                <div class="driver__overlay-info">
-                                    <span class="driver__overlay-name">강*명 기사님</span>
-                                    <div class="driver__overlay-rating">
-                                        <span class="driver__stars">★★★★★</span>
-                                        <span class="driver__score">4.89</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="driver__slide-item">
-                            <img src="assets/images/card/driver02.webp" alt="댕고 드라이버 2">
-                            <div class="driver__overlay">
-                                <div class="driver__overlay-badges">
-                                    <span class="driver__badge driver__badge--verified">신원인증</span>
-                                    <span class="driver__badge driver__badge--edu">정규직</span>
-                                    <span class="driver__badge driver__badge--trips">980회</span>
-                                </div>
-                                <div class="driver__overlay-info">
-                                    <span class="driver__overlay-name">이*훈 기사님</span>
-                                    <div class="driver__overlay-rating">
-                                        <span class="driver__stars">★★★★★</span>
-                                        <span class="driver__score">4.92</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="driver__slide-item">
-                            <img src="assets/images/card/driver03.webp" alt="댕고 드라이버 3">
-                            <div class="driver__overlay">
-                                <div class="driver__overlay-badges">
-                                    <span class="driver__badge driver__badge--verified">신원인증</span>
-                                    <span class="driver__badge driver__badge--edu">정규직</span>
-                                    <span class="driver__badge driver__badge--trips">1,105회</span>
-                                </div>
-                                <div class="driver__overlay-info">
-                                    <span class="driver__overlay-name">김*민 기사님</span>
-                                    <div class="driver__overlay-rating">
-                                        <span class="driver__stars">★★★★★</span>
-                                        <span class="driver__score">4.87</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="driver__slide-item">
-                            <img src="assets/images/card/driver04.webp" alt="댕고 드라이버 4">
-                            <div class="driver__overlay">
-                                <div class="driver__overlay-badges">
-                                    <span class="driver__badge driver__badge--verified">신원인증</span>
-                                    <span class="driver__badge driver__badge--edu">정규직</span>
-                                    <span class="driver__badge driver__badge--trips">876회</span>
-                                </div>
-                                <div class="driver__overlay-info">
-                                    <span class="driver__overlay-name">박*준 기사님</span>
-                                    <div class="driver__overlay-rating">
-                                        <span class="driver__stars">★★★★★</span>
-                                        <span class="driver__score">4.91</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                </article>
+                <article class="dg-rcard">
+                    <img class="dg-rcard__img" src="assets/images/card/reviewcard05.webp" width="1110" height="1689"
+                        alt="차 안 전용 시트에 편안히 앉아 있는 반려견" loading="lazy">
+                    <div class="dg-rcard__body">
+                        <div class="dg-rcard__stars" aria-label="별점 4점">★★★★☆</div>
+                        <p class="dg-rcard__who"><strong>호두</strong><span>20회 이용자</span></p>
+                        <p class="dg-rcard__text">밤 11시에 콩이가 갑자기 열이 나서 너무 놀랐는데 댕고 덕분에 무사히 병원 다녀왔어요. 기사님이 이동하는 내내 말도 걸어주시고 병원 문 앞까지 같이 바래다 주셔서 얼마나 감사했는지 몰라요.</p>
                     </div>
-                    <div class="driver__dots">
-                        <button type="button" class="driver__dot is-active" data-index="0" aria-label="1"></button>
-                        <button type="button" class="driver__dot" data-index="1" aria-label="2"></button>
-                        <button type="button" class="driver__dot" data-index="2" aria-label="3"></button>
-                        <button type="button" class="driver__dot" data-index="3" aria-label="4"></button>
+                </article>
+                <article class="dg-rcard">
+                    <img class="dg-rcard__img" src="assets/images/card/reviewcard03.webp" width="1110" height="1694"
+                        alt="이동장 안에 편안히 앉아 있는 반려묘" loading="lazy">
+                    <div class="dg-rcard__body">
+                        <div class="dg-rcard__stars" aria-label="별점 5점">★★★★★</div>
+                        <p class="dg-rcard__who"><strong>마루</strong><span>13회 이용자</span></p>
+                        <p class="dg-rcard__text">매달 정기검진 때마다 택시 잡는 게 번거로웠는데 댕고 쓰고 나서 그 걱정이 없어졌어요. 정기 예약하니까 늘 여유 있게 준비할 수 있어서 좋아요.</p>
                     </div>
-                </div>
-                <div class="driver__content">
-                    <ul class="system-features">
-                        <li>
-                            <span class="system-features__icon" aria-hidden="true">
-                                <img src="assets/images/ui/care-clean.webp" alt="">
-                            </span>
-                            <div><strong>탈 때마다 소독해요</strong><p>운행이 끝나면 시트와 손잡이를 소독하고, 냄새가 남지 않게 환기한 뒤 다음 예약을 받아요.</p></div>
-                        </li>
-                        <li>
-                            <span class="system-features__icon" aria-hidden="true">
-                                <img src="assets/images/ui/care-seat.webp" alt="">
-                            </span>
-                            <div><strong>아이 자리부터 따로예요</strong><p>반려동물 전용 시트와 안전벨트 고리를 기본으로 갖춰, 급정거에도 아이가 미끄러지지 않게 해요.</p></div>
-                        </li>
-                        <li>
-                            <span class="system-features__icon" aria-hidden="true">
-                                <img src="assets/images/ui/care-edu.webp" alt="">
-                            </span>
-                            <div><strong>전원 정규직 기사님이에요</strong><p>외부 플랫폼 기사가 아니라 댕고가 직접 채용한 정규직이에요. 신원인증과 돌봄·응급 대처 교육을 마치고, 운행 기록까지 댕고가 책임지고 관리해요.</p></div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- REVIEW -->
-    <section class="review section" id="review">
-        <div class="container">
-            <p class="section-label text-center">고객 후기</p>
-            <h2 class="section-title text-center">
-                먼저 이용해 본 분들의 후기입니다
-            </h2>
-            <div class="review-marquee">
-                <div class="review-cards">
-                    <div class="review-card">
-                        <img class="review-card__img" src="assets/images/card/reviewcard04.webp" alt="구름이 리뷰">
-                        <div class="review-card__body">
-                            <div class="review-card__header">
-                                <p class="review-card__name">구름이</p>
-                                <p class="review-card__count">이용 32회</p>
-                            </div>
-                            <div class="review-card__stars">★★★★★</div>
-                            <hr class="review-card__divider">
-                            <p class="review-card__text">이기훈 기사님께서 너무 친절하고 아이도 무사히 도착했어요! 우리 구름이 늘 잘 챙겨주셔서 감사해요. 기사님!</p>
-                        </div>
-                    </div>
-                    <div class="review-card">
-                        <img class="review-card__img" src="assets/images/card/reviewcard01.webp" alt="두비 리뷰">
-                        <div class="review-card__body">
-                            <div class="review-card__header">
-                                <p class="review-card__name">두비</p>
-                                <p class="review-card__count">이용 17회</p>
-                            </div>
-                            <div class="review-card__stars">★★★★★</div>
-                            <hr class="review-card__divider">
-                            <p class="review-card__text">대형견이고 여러군데 이용하다보니 비용을 이상하게 산정하는 곳도 있고, 예약하기 힘들 때도 많았어요. 근데 댕고는 대형 이동장까지 미리 준비해 오셨어요. 섬세함이 다른 것 같아요. 진짜 최고!</p>
-                        </div>
-                    </div>
-                    <div class="review-card">
-                        <img class="review-card__img" src="assets/images/card/reviewcard06.webp" alt="하나 리뷰">
-                        <div class="review-card__body">
-                            <div class="review-card__header">
-                                <p class="review-card__name">하나</p>
-                                <p class="review-card__count">이용 12회</p>
-                            </div>
-                            <div class="review-card__stars">★★★★★</div>
-                            <hr class="review-card__divider">
-                            <p class="review-card__text">24시간 긴급출동 덕분에 새벽에도 안심하고 맡겼어요.</p>
-                        </div>
-                    </div>
-                    <div class="review-card">
-                        <img class="review-card__img" src="assets/images/card/reviewcard05.webp" alt="호두 리뷰">
-                        <div class="review-card__body">
-                            <div class="review-card__header">
-                                <p class="review-card__name">호두</p>
-                                <p class="review-card__count">이용 20회</p>
-                            </div>
-                            <div class="review-card__stars">★★★★☆</div>
-                            <hr class="review-card__divider">
-                            <p class="review-card__text">밤 11시에 콩이가 갑자기 열이 나서 너무 놀랐는데 댕고 덕분에 무사히 병원 다녀왔어요. 기사님이 이동하는 내내 말도 걸어주시고 병원 문 앞까지 같이 바래다 주셔서 얼마나 감사했는지 몰라요. <span class="emoji">😭</span></p>
-                        </div>
-                    </div>
-
-                    <div class="review-card" aria-hidden="true">
-                        <img class="review-card__img" src="assets/images/card/reviewcard03.webp" alt="">
-                        <div class="review-card__body">
-                            <div class="review-card__header">
-                                <p class="review-card__name">마루</p>
-                                <p class="review-card__count">이용 13회</p>
-                            </div>
-                            <div class="review-card__stars">★★★★★</div>
-                            <hr class="review-card__divider">
-                            <p class="review-card__text">매달 정기검진 때마다 택시 잡는 게 번거로웠는데 댕고 쓰고 나서 그 걱정이 없어졌어요. 정기 예약하니까 늘 여유 있게 준비할 수 있어서 좋아요.</p>
-                        </div>
-                    </div>
-                    <div class="review-card" aria-hidden="true">
-                        <img class="review-card__img" src="assets/images/card/reviewcard07.webp" alt="">
-                        <div class="review-card__body">
-                            <div class="review-card__header">
-                                <p class="review-card__name">둥둥이</p>
-                                <p class="review-card__count">이용 7회</p>
-                            </div>
-                            <div class="review-card__stars">★★★★★</div>
-                            <hr class="review-card__divider">
-                            <p class="review-card__text">정기예약 기능 덕분에 매주 편하게 미용 보내고 있어요.</p>
-                        </div>
-                    </div>
-                    <div class="review-card" aria-hidden="true">
-                        <img class="review-card__img" src="assets/images/card/reviewcard02.webp" alt="">
-                        <div class="review-card__body">
-                            <div class="review-card__header">
-                                <p class="review-card__name">코코</p>
-                                <p class="review-card__count">이용 12회</p>
-                            </div>
-                            <div class="review-card__stars">★★★★★</div>
-                            <hr class="review-card__divider">
-                            <p class="review-card__text">24시간 긴급출동 덕분에 새벽에도 안심하고 맡겼어요.</p>
-                        </div>
-                    </div>
-                    <div class="review-card" aria-hidden="true">
-                        <img class="review-card__img" src="assets/images/card/reviewcard04.webp" alt="">
-                        <div class="review-card__body">
-                            <div class="review-card__header">
-                                <p class="review-card__name">마루 보호자</p>
-                                <p class="review-card__count">이용 14회</p>
-                            </div>
-                            <div class="review-card__stars">★★★★☆</div>
-                            <hr class="review-card__divider">
-                            <p class="review-card__text">앱이 직관적이고 예약이 너무 편해요. 강력 추천합니다!</p>
-                        </div>
-                    </div>
-                </div>
+                </article>
             </div>
         </div>
     </section>

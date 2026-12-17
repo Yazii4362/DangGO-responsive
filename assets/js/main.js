@@ -1,5 +1,5 @@
 // ============================================================
-// DangGO Main JavaScript — minimoremax landing
+// DangGO Main JavaScript — landing (Figma redesign 2026-12-17)
 // ============================================================
 
 const hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
@@ -8,11 +8,13 @@ if (hasGsap) gsap.registerPlugin(ScrollTrigger);
 function initHeroAnimation() {
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-  tl.from('.kv__title-line', { y: 36, opacity: 0, duration: 0.8, stagger: 0.12, delay: 0.1 })
-    .from('.kv__sub-line', { y: 20, opacity: 0, duration: 0.6, stagger: 0.08 }, '-=0.45')
-    .from('.kv__btns .btn-store', { y: 16, opacity: 0, duration: 0.5, stagger: 0.1 }, '-=0.3')
-    .from('.kv__taxi', { y: 40, opacity: 0, duration: 0.9, ease: 'back.out(1.2)' }, '-=0.5')
-    .from('.floating-badge', { scale: 0.85, opacity: 0, duration: 0.5, stagger: 0.08, ease: 'back.out(1.4)' }, '-=0.4');
+  tl.from('.dg-hero__badge', { y: 14, opacity: 0, duration: 0.5, delay: 0.05 })
+    .from('.dg-hero__title', { y: 30, opacity: 0, duration: 0.7 }, '-=0.3')
+    .from('.dg-hero__sub', { y: 18, opacity: 0, duration: 0.5 }, '-=0.4')
+    .from('.dg-hero__btns .dg-store', { y: 14, opacity: 0, duration: 0.45, stagger: 0.08 }, '-=0.3')
+    .from('.dg-hero__taxi', { y: 36, opacity: 0, duration: 0.8, ease: 'back.out(1.2)' }, '-=0.35')
+    // 말풍선은 CSS float 애니메이션(transform)을 쓰므로 opacity만
+    .from('.dg-bubble', { opacity: 0, duration: 0.45, stagger: 0.08 }, '-=0.5');
 }
 
 function initHeaderScroll() {
@@ -28,48 +30,73 @@ function initHeaderScroll() {
 }
 
 function initScrollAnimations() {
-  gsap.utils.toArray('.features__card').forEach((card, index) => {
+  gsap.utils.toArray('.dg-fcard').forEach((card, index) => {
     gsap.from(card, {
-      scrollTrigger: { trigger: card, start: 'top 88%', toggleActions: 'play none none none' },
-      y: 32,
+      scrollTrigger: { trigger: card, start: 'top 90%', toggleActions: 'play none none none' },
+      y: 28,
       opacity: 0,
       duration: 0.55,
-      delay: index * 0.05,
+      delay: index * 0.06,
       ease: 'power2.out'
     });
   });
 
-  const journeyVisual = document.querySelector('.journey-map__illust');
-  if (journeyVisual) {
-    gsap.from(journeyVisual, {
-      scrollTrigger: { trigger: journeyVisual, start: 'top 85%', toggleActions: 'play none none none' },
-      y: 40,
+  const mapFigure = document.querySelector('.dg-features__map');
+  if (mapFigure) {
+    gsap.from(mapFigure, {
+      scrollTrigger: { trigger: mapFigure, start: 'top 88%', toggleActions: 'play none none none' },
+      y: 30,
       opacity: 0,
-      duration: 0.75,
+      duration: 0.8,
       ease: 'power2.out'
     });
   }
 
-  gsap.utils.toArray('.landing-split__copy').forEach((el) => {
-    gsap.from(el, {
-      scrollTrigger: { trigger: el, start: 'top 82%', toggleActions: 'play none none none' },
-      x: -32,
+  const driverSlides = document.querySelector('.dg-driver__slides');
+  if (driverSlides) {
+    gsap.from(driverSlides, {
+      scrollTrigger: { trigger: driverSlides, start: 'top 86%', toggleActions: 'play none none none' },
+      x: -30,
       opacity: 0,
-      duration: 0.75,
+      duration: 0.8,
       ease: 'power3.out'
+    });
+  }
+
+  gsap.utils.toArray('.dg-check').forEach((item, index) => {
+    gsap.from(item, {
+      scrollTrigger: { trigger: item, start: 'top 90%', toggleActions: 'play none none none' },
+      x: 20,
+      opacity: 0,
+      duration: 0.5,
+      delay: index * 0.06,
+      ease: 'power2.out'
     });
   });
 
-  gsap.utils.toArray('.landing-split__illust').forEach((el) => {
-    gsap.from(el, {
-      scrollTrigger: { trigger: el, start: 'top 82%', toggleActions: 'play none none none' },
-      x: 32,
+  const reviewStats = document.querySelector('.dg-review__stats');
+  if (reviewStats) {
+    gsap.from(reviewStats, {
+      scrollTrigger: { trigger: reviewStats, start: 'top 88%', toggleActions: 'play none none none' },
+      y: 24,
       opacity: 0,
-      duration: 0.75,
-      ease: 'power3.out'
+      duration: 0.6,
+      ease: 'power2.out'
+    });
+  }
+
+  gsap.utils.toArray('.dg-rcard').forEach((card, index) => {
+    gsap.from(card, {
+      scrollTrigger: { trigger: card, start: 'top 92%', toggleActions: 'play none none none' },
+      y: 32,
+      opacity: 0,
+      duration: 0.6,
+      delay: index * 0.08,
+      ease: 'power2.out'
     });
   });
 
+  /* ---------- 유지 섹션 (기존 그대로) ---------- */
   gsap.utils.toArray('.usecase-card').forEach((card, index) => {
     gsap.from(card, {
       scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none none' },
@@ -78,17 +105,6 @@ function initScrollAnimations() {
       duration: 0.6,
       delay: index * 0.08,
       ease: 'power2.out'
-    });
-  });
-
-  gsap.utils.toArray('.journey-route__stop').forEach((stop, i) => {
-    gsap.from(stop, {
-      scrollTrigger: { trigger: '.journey-route', start: 'top 90%', toggleActions: 'play none none none' },
-      y: 16,
-      opacity: 0,
-      duration: 0.45,
-      delay: i * 0.08,
-      ease: 'back.out(1.6)'
     });
   });
 
@@ -117,118 +133,69 @@ function initScrollAnimations() {
       ease: 'none'
     });
   }
-
-  gsap.utils.toArray('.trip-flow__step').forEach((step) => {
-    const body = step.querySelector('.trip-flow__step-body');
-    if (!body) return;
-    gsap.from(body, {
-      scrollTrigger: { trigger: step, start: 'top 88%', toggleActions: 'play none none none' },
-      y: 20,
-      opacity: 0,
-      duration: 0.5,
-      ease: 'power2.out'
-    });
-  });
-
-  gsap.utils.toArray('.system-dash, .system-features li').forEach((item, index) => {
-    gsap.from(item, {
-      scrollTrigger: { trigger: item, start: 'top 88%', toggleActions: 'play none none none' },
-      x: -20,
-      opacity: 0,
-      duration: 0.5,
-      delay: index * 0.06,
-      ease: 'power2.out'
-    });
-  });
 }
 
-function initTripFlow() {
-  const section = document.querySelector('.trip-flow');
-  const steps = document.querySelectorAll('.trip-flow__step');
-  const screens = document.querySelectorAll('.trip-flow__screens .app-screen');
-  const tabs = document.querySelectorAll('.howto__tab');
-  if (!section || !steps.length || !screens.length) return;
+/* How It Works — 탭 3개 전환 */
+function initHowTabs() {
+  const tabs = document.querySelectorAll('.dg-tab');
+  const panels = document.querySelectorAll('.dg-panel');
+  const wrap = document.querySelector('.dg-how__panels');
+  if (!tabs.length || !panels.length) return;
 
-  let activeIndex = 0;
-
-  const setActive = (index) => {
-    if (index < 0 || index >= steps.length || index === activeIndex) return;
-    activeIndex = index;
-    steps.forEach((step, i) => step.classList.toggle('is-active', i === index));
-    screens.forEach((screen, i) => screen.classList.toggle('is-active', i === index));
-    // 상단 서비스 버튼: 현재 단계가 속한 그룹을 활성화
-    const group = steps[index].dataset.group;
-    tabs.forEach((tab) => tab.classList.toggle('howto__tab--active', tab.dataset.group === group));
+  // 탭을 바꿔도 구역 높이가 튀지 않도록 가장 높은 패널 높이로 고정
+  const syncHeight = () => {
+    if (!wrap) return;
+    wrap.style.minHeight = '';
+    panels.forEach((panel) => { panel.hidden = false; panel.style.visibility = 'hidden'; });
+    const max = Math.max.apply(null, Array.from(panels).map((panel) => panel.offsetHeight));
+    panels.forEach((panel) => {
+      panel.style.visibility = '';
+      panel.hidden = !panel.classList.contains('is-active');
+    });
+    wrap.style.minHeight = max + 'px';
   };
 
-  // 서비스 버튼 클릭 → 해당 그룹 첫 단계로 스크롤 (기존 코드 동작)
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const first = section.querySelector(`.trip-flow__step[data-group="${tab.dataset.group}"]`);
-      if (!first) return;
-      const tabsBar = document.querySelector('.howto__tabs');
-      const offset = 64 + (tabsBar ? tabsBar.offsetHeight : 0) + 24;
-      window.scrollTo({ top: first.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
-      setActive(Number(first.dataset.step));
+  const select = (index, focusTab) => {
+    tabs.forEach((tab, i) => {
+      const on = i === index;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.setAttribute('tabindex', on ? '0' : '-1');
+      if (focusTab && on) tab.focus();
     });
-  });
-
-  // 단계를 눌러도 해당 화면으로 전환
-  let autoplay = null;
-  let paused = false;
-  steps.forEach((step, index) => {
-    step.setAttribute('tabindex', '0');
-    const select = () => {
-      setActive(index);
-      paused = true;
-      setTimeout(() => { paused = false; }, 6000);
-    };
-    step.addEventListener('click', select);
-    step.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); }
+    panels.forEach((panel, i) => {
+      const on = i === index;
+      panel.classList.toggle('is-active', on);
+      if (on) panel.removeAttribute('hidden');
+      else panel.setAttribute('hidden', '');
     });
+    if (hasGsap) ScrollTrigger.refresh();
+  };
+
+  syncHeight();
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { syncHeight(); if (hasGsap) ScrollTrigger.refresh(); }, 150);
   });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeight);
 
-  const mm = gsap.matchMedia();
-
-  // 태블릿·데스크톱: 휴대폰이 옆에 고정되고, 스크롤 위치에 맞춰 단계 전환
-  mm.add('(min-width: 768px)', () => {
-    steps.forEach((step, index) => {
-      ScrollTrigger.create({
-        trigger: step,
-        start: 'top 62%',
-        end: 'bottom 38%',
-        onEnter: () => setActive(index),
-        onEnterBack: () => setActive(index)
-      });
-    });
-  });
-
-  // 모바일: 휴대폰이 단계 위에 놓이므로 화면에 보일 때 자동 재생
-  mm.add('(max-width: 767px)', () => {
-    const tick = () => {
-      if (!paused) setActive((activeIndex + 1) % steps.length);
-    };
-    const st = ScrollTrigger.create({
-      trigger: section,
-      start: 'top 70%',
-      end: 'bottom 30%',
-      onToggle: (self) => {
-        clearInterval(autoplay);
-        if (self.isActive) autoplay = setInterval(tick, 2800);
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(index, false));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const dir = e.key === 'ArrowRight' ? 1 : -1;
+        select((index + dir + tabs.length) % tabs.length, true);
       }
     });
-    return () => {
-      clearInterval(autoplay);
-      st.kill();
-    };
   });
 }
 
 function initDriverSlider() {
-  const track = document.querySelector('.driver__track');
-  const dots = document.querySelectorAll('.driver__dot');
-  const slides = document.querySelectorAll('.driver__slide-item');
+  const track = document.querySelector('.dg-driver__track');
+  const dots = document.querySelectorAll('.dg-driver__dot');
+  const slides = document.querySelectorAll('.dg-driver__slide');
   if (!track || !dots.length || !slides.length) return;
 
   let currentIndex = 0;
@@ -294,6 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // GSAP 없이도 동작해야 하는 기능
   initHeaderScroll();
   initDriverSlider();
+  initHowTabs();
   initSmoothScroll();
 
   // GSAP(CDN)이 막혀도 페이지가 깨지지 않도록 분리
@@ -304,7 +272,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initHeroAnimation();
   initScrollAnimations();
-  initTripFlow();
   ScrollTrigger.refresh();
 });
 
