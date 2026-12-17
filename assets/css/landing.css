@@ -213,7 +213,7 @@ img[data-illust]:not(.is-loaded) {
 }
 
 .landing .kv .kv__road {
-    background-color: #E4E0D2;
+    background-color: #1A1A1A;
 }
 
 /* ------------------------------------------------------------
@@ -884,28 +884,31 @@ img[data-illust]:not(.is-loaded) {
     .landing .kv__sub { font-size: 1rem; }
 
     .landing .kv__taxi-wrap {
-        height: 200px;
-        margin-top: 44px;
+        height: 272px;
+        margin-top: 34px;
     }
 
-    .landing .kv__taxi { height: 200px; }
+    .landing .kv__taxi {
+        height: 186px;
+        margin-top: 42px;
+    }
 
-    .landing .kv .floating-3,
-    .landing .kv .floating-4 { display: none; }
-
-    .landing .kv .floating-1 { left: 2%; top: 0; max-width: 46%; }
-    .landing .kv .floating-2 { right: 2%; top: 0; max-width: 46%; }
+    /* 모바일: 뱃지 4개를 택시 위·아래 두 줄로 모두 노출 */
+    .landing .kv .floating-1 { left: 0; top: 0; right: auto; bottom: auto; max-width: 48%; }
+    .landing .kv .floating-2 { right: 0; top: 0; left: auto; bottom: auto; max-width: 48%; }
+    .landing .kv .floating-3 { left: 0; bottom: 0; right: auto; top: auto; max-width: 48%; }
+    .landing .kv .floating-4 { right: 0; bottom: 0; left: auto; top: auto; max-width: 48%; }
 
     .landing .kv .kv-badge {
-        white-space: normal;
+        white-space: nowrap;
         text-align: center;
         line-height: 1.25;
     }
 
     .landing .kv__scroll-hint {
-        inset: auto auto 10px 50%;
+        inset: auto auto 12px 50%;
         transform: translateX(-50%);
-        color: rgba(30, 30, 30, 0.45);
+        color: rgba(255, 255, 255, 0.62);
     }
 
     /* 섹션 여백 */

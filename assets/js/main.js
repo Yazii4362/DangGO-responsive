@@ -120,16 +120,8 @@ function initScrollAnimations() {
 
   const usecaseTaxi = document.querySelector('.usecase-stack__taxi');
   if (usecaseTaxi) {
-    gsap.to(usecaseTaxi, {
-      scrollTrigger: {
-        trigger: '.features',
-        start: 'top bottom',
-        end: 'bottom top',
-        scrub: 1
-      },
-      x: '+=50',
-      ease: 'none'
-    });
+    // 도로 위 택시는 화면 정중앙 고정 — 좌우 스크롤 이동 없음
+    gsap.set(usecaseTaxi, { x: 0 });
   }
 }
 
