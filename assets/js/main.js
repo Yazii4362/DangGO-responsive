@@ -8,13 +8,11 @@ if (hasGsap) gsap.registerPlugin(ScrollTrigger);
 function initHeroAnimation() {
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-  tl.from('.dg-hero__badge', { y: 14, opacity: 0, duration: 0.5, delay: 0.05 })
-    .from('.dg-hero__title', { y: 30, opacity: 0, duration: 0.7 }, '-=0.3')
-    .from('.dg-hero__sub', { y: 18, opacity: 0, duration: 0.5 }, '-=0.4')
-    .from('.dg-hero__btns .dg-store', { y: 14, opacity: 0, duration: 0.45, stagger: 0.08 }, '-=0.3')
-    .from('.dg-hero__taxi', { y: 36, opacity: 0, duration: 0.8, ease: 'back.out(1.2)' }, '-=0.35')
-    // 말풍선은 CSS float 애니메이션(transform)을 쓰므로 opacity만
-    .from('.dg-bubble', { opacity: 0, duration: 0.45, stagger: 0.08 }, '-=0.5');
+  tl.from('.kv__title-line', { y: 36, opacity: 0, duration: 0.8, stagger: 0.12, delay: 0.1 })
+    .from('.kv__sub-line', { y: 20, opacity: 0, duration: 0.6, stagger: 0.08 }, '-=0.45')
+    .from('.kv__btns .btn-store', { y: 16, opacity: 0, duration: 0.5, stagger: 0.1 }, '-=0.3')
+    .from('.kv__taxi', { y: 40, opacity: 0, duration: 0.9, ease: 'back.out(1.2)' }, '-=0.5')
+    .from('.floating-badge', { scale: 0.85, opacity: 0, duration: 0.5, stagger: 0.08, ease: 'back.out(1.4)' }, '-=0.4');
 }
 
 function initHeaderScroll() {
